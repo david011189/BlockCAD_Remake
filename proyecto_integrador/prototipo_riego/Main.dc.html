@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; padding: 0; background: #F4F1EA; }
+  a { color: #4B2A8C; }
+  a:hover { color: #6B45B8; }
+  .et {
+    font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: .02em;
+    color: #2B2A28; background: rgba(255,255,255,.95); border: 1px solid rgba(75,42,140,.3);
+    border-left: 3px solid #4B2A8C; border-radius: 3px; padding: 4px 8px; white-space: nowrap;
+    box-shadow: 0 4px 10px rgba(60,50,40,.14);
+  }
+  .et b { font-weight: 600; color: #4B2A8C; }
+  [data-compacto] .et small { display: none; }
+  [data-compacto] .et { font-size: 9.5px; padding: 3px 7px; }
+  [data-compacto] .marca { font-size: 9px; }
+  .et small { display: block; font-size: 10px; color: #6B6660; letter-spacing: 0; white-space: nowrap; }
+  .marca {
+    display: flex; align-items: center; gap: 7px; font-family: 'IBM Plex Mono', monospace;
+    font-size: 9.5px; font-weight: 600; letter-spacing: .12em; color: #4B2A8C;
+    background: rgba(255,255,255,.94); border: 1px solid rgba(75,42,140,.3);
+    border-radius: 999px; padding: 4px 11px 4px 4px; white-space: nowrap;
+    box-shadow: 0 5px 12px rgba(60,50,40,.13); transition: background .18s ease, color .18s ease;
+  }
+  .marca i {
+    display: grid; place-items: center; width: 19px; height: 19px; border-radius: 50%;
+    background: #4B2A8C; color: #fff; font-style: normal; font-size: 10.5px; letter-spacing: 0;
+  }
+  .marca.on { background: #4B2A8C; color: #fff; border-color: #4B2A8C; }
+  .marca.on i { background: #fff; color: #4B2A8C; }
+  .pantalla {
+    font-family: 'IBM Plex Mono', monospace; width: 186px; background: rgba(20,26,24,.95);
+    border: 1px solid rgba(127,196,232,.5); border-radius: 6px; padding: 12px 13px 13px;
+    box-shadow: 0 18px 40px rgba(30,40,35,.3); color: #E8EDE6;
+  }
+  .pantalla .hdr { font-size: 9px; letter-spacing: .18em; color: #7FC4E8; margin-bottom: 8px; }
+  .pantalla .est { font-size: 17px; font-weight: 600; letter-spacing: .04em; margin-bottom: 10px; }
+  .pantalla .fila { display: flex; justify-content: space-between; gap: 12px; white-space: nowrap; font-size: 11px; padding: 3px 0; border-top: 1px solid rgba(255,255,255,.09); }
+  .pantalla .fila span:first-child { color: #9AA69C; }
+  .pantalla .bits { font-size: 10.5px; color: #7FC4E8; letter-spacing: .06em; }
+  input[type=range] { accent-color: #4B2A8C; }
+</style>
+</helmet>
+<div style="display: flex; height: 100vh; min-height: 0; overflow: hidden; background: radial-gradient(120% 90% at 40% 6%, #FBFAF6 0%, #EDE8DE 68%, #E3DBCD 100%); font-family: Barlow, Helvetica, sans-serif; color: #2B2A28;">
+
+  <div style="position: relative; flex: 1; min-width: 0;">
+    <div ref="{{ lienzo }}" style="position: absolute; inset: 0;"></div>
+    <div ref="{{ capaEtiquetas }}" style="position: absolute; inset: 0; pointer-events: none;"></div>
+  </div>
+
+  <aside style="width: 364px; flex: none; height: 100%; box-sizing: border-box; overflow-y: auto; padding: 26px 26px 26px 6px; display: flex; flex-direction: column; gap: 13px;">
+
+    <div>
+      <div style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: .2em; color: #4B2A8C; margin-bottom: 7px;">PROTOTIPO EN FUNCIONAMIENTO</div>
+      <h1 style="margin: 0; font-size: 25px; font-weight: 600; line-height: 1.14; letter-spacing: -.01em;">Riego eficiente para huerto familiar andino</h1>
+      <p style="margin: 7px 0 0; font-size: 12.5px; line-height: 1.5; color: #5C574F; text-wrap: pretty;">Chincheros, Apurímac (Perú) · parcela de 500 m². El chasis del controlador está abierto: se ven la CPU, los registros y los tres buses. Arrastra para rotar, rueda para zoom, pasa el cursor por cada zona.</p>
+    </div>
+
+    <div style="background: rgba(20,26,24,.95); border: 1px solid rgba(127,196,232,.45); border-radius: 6px; padding: 13px 15px 15px; box-shadow: 0 14px 30px rgba(30,40,35,.2); font-family: 'IBM Plex Mono', monospace; color: #E8EDE6;">
+      <div style="font-size: 9px; letter-spacing: .18em; color: #7FC4E8; margin-bottom: 8px;">PANEL INFORMATIVO · PUERTO DE SALIDA</div>
+      <div style="font-size: 18px; font-weight: 600; letter-spacing: .04em; color: {{ colorEstado }};">{{ estado }}</div>
+      <div style="font-size: 9.5px; letter-spacing: .06em; color: #E8A79C; margin-top: 4px; height: 12px;">{{ avisoSequia }}</div>
+      <div style="margin-top: 7px; display: flex; flex-direction: column;">
+        <div style="display: flex; justify-content: space-between; gap: 12px; white-space: nowrap; font-size: 11px; padding: 4px 0; border-top: 1px solid rgba(255,255,255,.09);"><span style="color: #9AA69C;">humedad · dec | bin | hex</span><span style="color: #7FC4E8; letter-spacing: .06em; font-size: 10.5px;">{{ tripleTxt }}</span></div>
+        <div style="display: flex; justify-content: space-between; gap: 12px; white-space: nowrap; font-size: 11px; padding: 4px 0; border-top: 1px solid rgba(255,255,255,.09);"><span style="color: #9AA69C;">temperatura · C2</span><span style="color: #E39B4A; letter-spacing: .06em; font-size: 10.5px;">{{ tempC2Txt }}</span></div>
+        <div style="display: flex; justify-content: space-between; gap: 12px; white-space: nowrap; font-size: 11px; padding: 4px 0; border-top: 1px solid rgba(255,255,255,.09);"><span style="color: #9AA69C;">déficit 40 − hum</span><span style="letter-spacing: .06em; font-size: 10.5px;">{{ deficitTxt }}</span></div>
+        <div style="display: flex; justify-content: space-between; gap: 12px; white-space: nowrap; font-size: 11px; padding: 4px 0; border-top: 1px solid rgba(255,255,255,.09);"><span style="color: #9AA69C;">minutos de riego</span><span>{{ minutosTxt }}</span></div>
+        <div style="display: flex; justify-content: space-between; gap: 12px; white-space: nowrap; font-size: 11px; padding: 4px 0; border-top: 1px solid rgba(255,255,255,.09);"><span style="color: #9AA69C;">litros estimados</span><span>{{ litrosTxt }}</span></div>
+        <div style="display: flex; justify-content: space-between; gap: 12px; white-space: nowrap; font-size: 11px; padding: 4px 0; border-top: 1px solid rgba(255,255,255,.09);"><span style="color: #9AA69C;">ahorro semanal vs. inundación</span><span style="color: #8FD48A;">{{ ahorroTxt }}</span></div>
+      </div>
+    </div>
+
+    <div style="background: rgba(255,255,255,.94); border: 1px solid rgba(75,42,140,.22); border-radius: 6px; padding: 14px 16px 16px; box-shadow: 0 10px 26px rgba(70,60,45,.1); display: flex; flex-direction: column; gap: 11px;">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10px;">
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: .18em; color: #4B2A8C;">CICLO DE INSTRUCCIÓN</span>
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 9px; color: #9A938A;">modelo de von Neumann</span>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px;">
+        <sc-for list="{{ fases }}" as="f" hint-placeholder-count="4">
+          <div style="font-family: 'IBM Plex Mono', monospace; font-size: 8.5px; letter-spacing: .03em; text-align: center; padding: 6px 2px; border-radius: 4px; background: {{ f.fondo }}; color: {{ f.color }};">{{ f.n }}</div>
+        </sc-for>
+      </div>
+      <div style="font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; font-weight: 600; color: #2B2A28;">{{ microTxt }}</div>
+      <div style="font-size: 11.5px; line-height: 1.45; color: #5C574F; min-height: 33px; text-wrap: pretty;">{{ microNota }}</div>
+      <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; padding-top: 11px; border-top: 1px solid rgba(75,42,140,.15);">
+        <sc-for list="{{ regs }}" as="g" hint-placeholder-count="4">
+          <div style="display: flex; flex-direction: column; gap: 2px;">
+            <span style="font-family: 'IBM Plex Mono', monospace; font-size: 8.5px; letter-spacing: .09em; color: #9A938A;">{{ g.n }}</span>
+            <span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600; color: {{ g.color }};">{{ g.v }}</span>
+          </div>
+        </sc-for>
+      </div>
+      <div style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; color: #4B2A8C; background: rgba(75,42,140,.07); border-radius: 4px; padding: 7px 9px;">{{ instrTxt }}</div>
+    </div>
+
+    <div style="background: rgba(255,255,255,.92); border: 1px solid rgba(75,42,140,.22); border-radius: 6px; padding: 15px 17px 17px; box-shadow: 0 10px 26px rgba(70,60,45,.1); display: flex; flex-direction: column; gap: 14px;">
+      <div style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: .18em; color: #4B2A8C;">SIMULADOR DE SENSORES</div>
+
+      <div style="display: flex; flex-direction: column; gap: 5px;">
+        <div style="display: flex; justify-content: space-between; align-items: baseline;">
+          <span style="font-size: 12.5px; color: #5C574F;">Humedad del suelo</span>
+          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; font-weight: 600; color: #2E86C1;">{{ humedadTxt }}</span>
+        </div>
+        <input type="range" min="0" max="100" step="1" value="{{ humedad }}" onChange="{{ onHumedad }}" style="width: 100%; height: 20px; cursor: pointer;">
+        <div style="display: flex; justify-content: space-between; font-family: 'IBM Plex Mono', monospace; font-size: 9px; color: #9A938A;">
+          <span>0 %</span><span>crítico 25 % · mín. 40 %</span><span>100 %</span>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 5px;">
+        <div style="display: flex; justify-content: space-between; align-items: baseline;">
+          <span style="font-size: 12.5px; color: #5C574F;">Temperatura ambiente</span>
+          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; font-weight: 600; color: #B4552B;">{{ tempTxt }}</span>
+        </div>
+        <input type="range" min="-5" max="40" step="1" value="{{ temp }}" onChange="{{ onTemp }}" style="width: 100%; height: 20px; cursor: pointer;">
+        <div style="display: flex; justify-content: space-between; font-family: 'IBM Plex Mono', monospace; font-size: 9px; color: #9A938A;">
+          <span>−5 °C</span><span>umbral 28 °C</span><span>40 °C</span>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding-top: 12px; border-top: 1px solid rgba(75,42,140,.15);">
+        <button onClick="{{ verTodo }}" style="font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: .06em; padding: 8px 4px; border: 1px solid rgba(75,42,140,.35); background: rgba(255,255,255,.9); color: #4B2A8C; border-radius: 5px; cursor: pointer;" style-hover="background: #4B2A8C; color: #fff;">{{ textoEtiquetas }}</button>
+        <button onClick="{{ ocultarEtiquetas }}" style="font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: .06em; padding: 8px 4px; border: 1px solid {{ bordeOcultar }}; background: {{ fondoOcultar }}; color: {{ colorOcultar }}; border-radius: 5px; cursor: pointer;">{{ textoOcultar }}</button>
+        <button onClick="{{ girar }}" style="font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: .06em; padding: 8px 4px; border: 1px solid rgba(75,42,140,.35); background: rgba(255,255,255,.9); color: #4B2A8C; border-radius: 5px; cursor: pointer;" style-hover="background: #4B2A8C; color: #fff;">{{ textoGiro }}</button>
+        <button onClick="{{ reiniciarVista }}" style="font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: .06em; padding: 8px 4px; border: 1px solid rgba(75,42,140,.35); background: rgba(255,255,255,.9); color: #4B2A8C; border-radius: 5px; cursor: pointer;" style-hover="background: #4B2A8C; color: #fff;">VISTA</button>
+      </div>
+    </div>
+
+    <div style="background: rgba(255,255,255,.94); border: 1px solid rgba(75,42,140,.22); border-top: 3px solid #4B2A8C; border-radius: 5px; padding: 14px 17px 17px; box-shadow: 0 10px 26px rgba(70,60,45,.1);">
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-bottom: 13px;">
+        <sc-for list="{{ etapas }}" as="e" hint-placeholder-count="6">
+          <button onClick="{{ e.elegir }}" onMouseEnter="{{ e.elegir }}" style="display: flex; align-items: center; gap: 6px; text-align: left; font-family: 'IBM Plex Mono', monospace; font-size: 9px; font-weight: 600; letter-spacing: .06em; border: 0; border-radius: 5px; padding: 7px 6px; cursor: pointer; background: {{ e.fondo }}; color: {{ e.color }};">
+            <span style="display: grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; background: {{ e.numFondo }}; color: {{ e.numColor }}; letter-spacing: 0; flex: none;">{{ e.n }}</span>
+            {{ e.corto }}
+          </button>
+        </sc-for>
+      </div>
+      <div style="font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; letter-spacing: .18em; color: #4B2A8C;">{{ bloqueEtapa }}</div>
+      <h2 style="margin: 8px 0 0; font-size: 17px; font-weight: 600; line-height: 1.2;">{{ bloqueTitulo }}</h2>
+      <p style="margin: 6px 0 12px; font-size: 12px; line-height: 1.5; color: #5C574F; text-wrap: pretty;">{{ bloqueDesc }}</p>
+      <div style="display: flex; flex-direction: column; gap: 7px;">
+        <sc-for list="{{ bloqueFuncs }}" as="f" hint-placeholder-count="3">
+          <div style="display: flex; gap: 9px; align-items: flex-start;">
+            <span style="font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; font-weight: 600; color: #fff; background: #4B2A8C; padding: 3px 6px; border-radius: 3px; letter-spacing: .04em;">{{ f.id }}</span>
+            <span style="font-size: 12px; line-height: 1.45; color: #3A3833;">{{ f.texto }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+  </aside>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{}">
+const BLOQUES = {
+  campo: {
+    n: '·', nombre: 'CAMPO', etapa: 'ESCENARIO · PARCELA', titulo: 'Parcela y reservorio comunal',
+    desc: '500 m² en andén con pendiente de 4°, camellones de papa y hortalizas, muro de piedra de contención y reservorio comunal de ≈6 m³. Es el mundo físico del que la máquina toma sus datos.',
+    funcs: [
+      { id: 'RIEGO', texto: 'Goteo por camellón alimentado por gravedad desde el reservorio.' },
+      { id: 'AGUA', texto: 'Tubería de conducción reservorio → electroválvula.' }
+    ]
+  },
+  entrada: {
+    n: '1', nombre: 'ENTRADA', etapa: 'BLOQUE 1 · ENTRADA', titulo: 'Periféricos de entrada',
+    desc: 'Los dos sensores son periféricos. La CPU los consulta por sondeo (E/S programada): pregunta si la lectura está lista y la deposita en el registro de datos del puerto.',
+    funcs: [
+      { id: 'F01', texto: 'Humedad del suelo: entero sin signo de 8 bits, 0–100 %.' },
+      { id: 'F02', texto: 'Temperatura: entero con signo en complemento a 2, −5 a 40 °C.' },
+      { id: 'E/S', texto: 'Sondeo (polling): la CPU espera a que el sensor marque «dato listo».' }
+    ]
+  },
+  proceso: {
+    n: '2', nombre: 'CPU', etapa: 'BLOQUE 2 · PROCESAMIENTO', titulo: 'CPU: unidad de control y ALU',
+    desc: 'El chasis está abierto. Dentro se ven la unidad de control, la ALU y el banco de registros. La UC recorre el ciclo buscar → decodificar → ejecutar → escribir; la ALU resuelve la resta del déficit y la comparación con los umbrales.',
+    funcs: [
+      { id: 'UC', texto: 'Unidad de control: decodifica la instrucción y activa las señales.' },
+      { id: 'ALU', texto: 'Resta binaria, desplazamiento, suma y comparación de umbrales.' },
+      { id: 'REG', texto: 'Banco de registros: PC, IR, MAR, ACC y banderas Z/N/C.' },
+      { id: 'F03', texto: 'Decisión NO REGAR / REGAR / REGAR URGENTE por comparación.' },
+      { id: 'F04', texto: 'minutos = 4 + déficit>>1 (tope 12) · litros = minutos×35/10.' }
+    ]
+  },
+  memoria: {
+    n: '3', nombre: 'MEMORIA', etapa: 'BLOQUE 3 · MEMORIA', titulo: 'ROM, RAM y almacenamiento',
+    desc: 'Memoria unificada de instrucciones y datos, como propuso von Neumann. La ROM guarda el programa; la RAM, volátil, guarda lecturas y resultados; el almacenamiento no volátil conserva parámetros e historial cuando se corta la luz.',
+    funcs: [
+      { id: 'ROM', texto: 'Programa de riego: 20 instrucciones desde la dirección 20h.' },
+      { id: 'RAM', texto: 'Volátil: lecturas, déficit, minutos y litros (00h–08h).' },
+      { id: 'F05', texto: 'No volátil: umbrales, caudal y tipo de cultivo.' },
+      { id: 'F06', texto: 'No volátil: historial semanal de riegos y acumulados.' }
+    ]
+  },
+  salida: {
+    n: '4', nombre: 'SALIDA', etapa: 'BLOQUE 4 · SALIDA', titulo: 'Periféricos de salida',
+    desc: 'La orden sale por el bus de datos hacia el puerto de salida: la electroválvula abre el goteo el tiempo calculado y el panel informa a la familia.',
+    funcs: [
+      { id: 'F07', texto: 'Panel: estado y humedad en decimal · binario · hexadecimal.' },
+      { id: 'F08', texto: 'Electroválvula: apertura durante los minutos calculados.' },
+      { id: 'IRQ', texto: 'Alerta de sequía: interrupción con prioridad sobre el panel.' }
+    ]
+  },
+  buses: {
+    n: '≡', nombre: 'BUSES', etapa: 'INTERCONEXIÓN · BUSES', titulo: 'Los tres buses del sistema',
+    desc: 'Los tres carriles que unen CPU, memoria y periféricos. Su ancho decide cuántos bits viajan por transferencia y cuánta memoria se puede direccionar.',
+    funcs: [
+      { id: 'DIR', texto: 'Bus de direcciones · 8 bits → 256 posiciones direccionables.' },
+      { id: 'DAT', texto: 'Bus de datos · 8 bits → un byte por transferencia.' },
+      { id: 'CTL', texto: 'Bus de control · LEER, ESCRIBIR, RELOJ e INT (interrupción).' }
+    ]
+  }
+};
+
+// Parámetros grabados en memoria no volátil (F05) y acumulados de la semana (F06).
+const PAR = { UMIN: 40, UCRI: 25, UTMP: 28, CAUD: 35, TOPE: 12 };
+const HIST = { riegos: 3, litros: 83, refTurno: 500 };
+
+const bin8 = (v) => {
+  const b = (((v % 256) + 256) % 256).toString(2).padStart(8, '0');
+  return b.slice(0, 4) + ' ' + b.slice(4);
+};
+const hex8 = (v) => (((v % 256) + 256) % 256).toString(16).toUpperCase().padStart(2, '0');
+
+// Micro-operaciones del ciclo de instrucción, con el bus que se activa en cada una.
+const CICLO = [
+  { fase: 'BUSCAR', micro: 'PC → MAR', bus: 'dir' },
+  { fase: 'BUSCAR', micro: 'M[MAR] → MBR', bus: 'dat' },
+  { fase: 'BUSCAR', micro: 'MBR → IR · PC+1', bus: 'ctl' },
+  { fase: 'DECODIFICAR', micro: 'UC interpreta el código', bus: 'ctl' },
+  { fase: 'EJECUTAR', micro: 'ALU opera sobre ACC', bus: 'dat' },
+  { fase: 'ESCRIBIR', micro: 'ACC → registro o memoria', bus: 'dat' }
+];
+
+function evaluar(h, t) {
+  const critico = h < PAR.UCRI, calor = t > PAR.UTMP, irq = critico && calor;
+  let estado, minutos = 0, deficit = 0, topado = false;
+  if (h >= PAR.UMIN) {
+    estado = 'NO REGAR';
+  } else {
+    deficit = PAR.UMIN - h;              // resta binaria de 8 bits
+    minutos = 4 + (deficit >> 1);        // desplazamiento a la derecha = ÷2
+    if (minutos > PAR.TOPE) { minutos = PAR.TOPE; topado = true; }
+    estado = irq ? 'REGAR URGENTE' : 'REGAR';
+  }
+  const producto = minutos * PAR.CAUD;   // décimas de litro; hasta 420 → no cabe en 8 bits
+  const litros = Math.floor(producto / 10);
+  const ref = (HIST.riegos + 1) * HIST.refTurno;
+  const ahorro = Math.round((ref - (HIST.litros + litros)) / ref * 100);
+  return {
+    estado, minutos, litros, deficit, producto, topado, ahorro,
+    alerta: irq, banderaA: critico ? 1 : 0, banderaB: calor ? 1 : 0,
+    desborda: producto > 255,
+    binario: bin8(h), hex: hex8(h), binT: bin8(t), hexT: hex8(t),
+    intensidad: minutos === 0 ? 0 : Math.min(1, minutos / PAR.TOPE),
+    color: estado === 'NO REGAR' ? '#4E8C3A' : (irq ? '#C0392B' : '#2E86C1')
+  };
+}
+
+// Traza de las instrucciones que la CPU recorre realmente con esta lectura.
+function traza(h, r) {
+  const p = [
+    { pc: '20', ir: 'LOAD  [00]', acc: h, nota: 'ACC ← humedad leída' },
+    { pc: '21', ir: 'CMP   [02]', acc: h, nota: 'compara ACC con el umbral de 40 %' }
+  ];
+  if (r.minutos === 0) {
+    p.push(
+      { pc: '22', ir: 'JNC   30', acc: h, nota: 'sin préstamo: humedad ≥ 40 → salta' },
+      { pc: '30', ir: 'LDAI  0', acc: 0, nota: 'ACC ← 0 minutos' },
+      { pc: '32', ir: 'OUT   VALV', acc: 0, nota: 'cierra la electroválvula' },
+      { pc: '33', ir: 'HALT', acc: 0, nota: 'fin del ciclo de riego' }
+    );
+    return p;
+  }
+  p.push(
+    { pc: '23', ir: 'LOAD  [02]', acc: PAR.UMIN, nota: 'ACC ← umbral mínimo (40)' },
+    { pc: '24', ir: 'SUB   [00]', acc: r.deficit, nota: 'resta binaria: déficit de humedad' },
+    { pc: '25', ir: 'SHR', acc: r.deficit >> 1, nota: 'desplaza a la derecha: déficit ÷ 2' },
+    { pc: '26', ir: 'ADDI  4', acc: 4 + (r.deficit >> 1), nota: 'suma la base de 4 minutos' }
+  );
+  p.push(r.topado
+    ? { pc: '29', ir: 'LDAI  12', acc: r.minutos, nota: 'excede el tope del turno → 12 min' }
+    : { pc: '2A', ir: 'STORE [06]', acc: r.minutos, nota: 'guarda los minutos en RAM' });
+  p.push(
+    { pc: '2B', ir: 'MUL   [05]', acc: r.producto, nota: 'minutos × caudal 35 (décimas de litro)' },
+    { pc: '2C', ir: 'DIVI  10', acc: r.litros, nota: 'litros estimados del riego' },
+    { pc: '2E', ir: 'OUT   VALV', acc: r.litros, nota: 'abre la electroválvula' }
+  );
+  if (r.alerta) p.push({ pc: '40', ir: 'ISR SEQUIA', acc: 2, nota: 'interrupción de sequía atendida' });
+  p.push({ pc: '2F', ir: 'HALT', acc: r.litros, nota: 'fin del ciclo de riego' });
+  return p;
+}
+
+class Component extends DCLogic {
+  state = { humedad: 38, temp: 24, bloque: 'proceso', girando: false, todo: false, ocultar: false, hover: null, paso: 0, instr: 0 };
+
+  renderVals() {
+    const s = this.state;
+    const r = evaluar(s.humedad, s.temp);
+    const b = BLOQUES[s.bloque] || BLOQUES.proceso;
+    const tz = traza(s.humedad, r);
+    const ins = tz[s.instr % tz.length];
+    const paso = s.paso % CICLO.length, mc = CICLO[paso];
+    const FASES = [['BUSCAR', 'BUSCAR'], ['DECODIFICAR', 'DECODIF.'], ['EJECUTAR', 'EJECUTAR'], ['ESCRIBIR', 'ESCRIBIR']];
+    // banderas de la comparación humedad − umbral mínimo
+    const zf = s.humedad === PAR.UMIN ? 1 : 0;
+    const nf = s.humedad < PAR.UMIN ? 1 : 0;
+    const etapas = ['entrada', 'proceso', 'memoria', 'salida', 'buses', 'campo'].map((k) => {
+      const on = s.bloque === k;
+      return {
+        n: BLOQUES[k].n, nombre: BLOQUES[k].nombre, corto: BLOQUES[k].nombre,
+        fondo: on ? '#4B2A8C' : 'transparent', color: on ? '#FFFFFF' : '#4B2A8C',
+        numFondo: on ? '#FFFFFF' : 'rgba(75,42,140,.14)', numColor: '#4B2A8C',
+        elegir: () => this.setState({ bloque: k, hover: k })
+      };
+    });
+    return {
+      lienzo: (el) => { this.el = el; },
+      capaEtiquetas: (el) => { this.elEt = el; },
+      humedad: s.humedad, temp: s.temp,
+      humedadTxt: s.humedad + ' %', tempTxt: s.temp + ' °C',
+      estado: r.estado + (r.alerta ? ' ⚠' : ''), colorEstado: r.color,
+      avisoSequia: r.alerta ? 'IRQ 2 · ALERTA DE SEQUÍA atendida' : '',
+      tripleTxt: s.humedad + ' | ' + r.binario + ' | ' + r.hex,
+      tempC2Txt: r.binT + ' | ' + r.hexT,
+      deficitTxt: r.minutos === 0 ? '—' : r.deficit + ' | ' + bin8(r.deficit),
+      minutosTxt: r.minutos + ' min' + (r.topado ? ' · tope' : ''),
+      litrosTxt: r.litros + ' L', ahorroTxt: r.ahorro + ' %',
+      textoGiro: s.girando ? 'DETENER' : 'GIRAR',
+      textoEtiquetas: s.todo ? 'ETIQUETAS: TODAS' : 'ETIQUETAS: AL PASAR EL CURSOR',
+      etapas,
+      fases: FASES.map((f) => ({
+        n: f[1],
+        fondo: f[0] === mc.fase ? '#4B2A8C' : 'rgba(75,42,140,.08)',
+        color: f[0] === mc.fase ? '#FFFFFF' : '#7D766C'
+      })),
+      microTxt: mc.micro,
+      microNota: ins.nota,
+      instrTxt: 'IR ← ' + ins.ir,
+      regs: [
+        { n: 'PC', v: ins.pc + 'h', color: '#4B2A8C' },
+        { n: 'ACC', v: String(ins.acc), color: '#2E86C1' },
+        { n: 'Z N C', v: zf + ' ' + nf + ' ' + nf, color: '#5C574F' },
+        { n: 'IRQ', v: r.alerta ? '1' : '0', color: r.alerta ? '#C0392B' : '#5C574F' }
+      ],
+      onHumedad: (e) => this.setState({ humedad: +e.target.value }),
+      onTemp: (e) => this.setState({ temp: +e.target.value }),
+      girar: () => this.setState({ girando: !s.girando }),
+      verTodo: () => this.setState({ todo: !s.todo, ocultar: false }),
+      ocultarEtiquetas: () => this.setState({ ocultar: !s.ocultar }),
+      textoOcultar: s.ocultar ? 'MOSTRAR ETIQUETAS' : 'OCULTAR ETIQUETAS',
+      fondoOcultar: s.ocultar ? '#4B2A8C' : 'rgba(255,255,255,.9)',
+      colorOcultar: s.ocultar ? '#FFFFFF' : '#4B2A8C',
+      bordeOcultar: s.ocultar ? '#4B2A8C' : 'rgba(75,42,140,.35)',
+      reiniciarVista: () => this.vistaInicial && this.vistaInicial(),
+      bloqueEtapa: b.etapa, bloqueTitulo: b.titulo, bloqueDesc: b.desc, bloqueFuncs: b.funcs
+    };
+  }
+
+  componentDidUpdate() { if (this.aplicar) this.aplicar(); }
+  componentWillUnmount() { this.vivo = false; if (this.limpiar) this.limpiar(); }
+
+  async componentDidMount() {
+    this.vivo = true;
+    const THREE = await import('https://esm.sh/three@0.160.0');
+    const { OrbitControls } = await import('https://esm.sh/three@0.160.0/examples/jsm/controls/OrbitControls.js');
+    const { CSS2DRenderer, CSS2DObject } = await import('https://esm.sh/three@0.160.0/examples/jsm/renderers/CSS2DRenderer.js');
+    if (!this.vivo || !this.el) return;
+    const token = (window.__riegoToken = (window.__riegoToken || 0) + 1);
+    const activoAun = () => this.vivo && window.__riegoToken === token;
+    this.el.innerHTML = ''; this.elEt.innerHTML = '';
+
+    const C = { tierra: 0xA9763F, tierraOsc: 0x8B5E3C, surco: 0x9C6B39, verde: 0x4E8C3A, verdeClaro: 0x6FB04A,
+      papa: 0x3F7A33, piedra: 0x9A958C, piedra2: 0x87817A, agua: 0x2E86C1, aguaClara: 0x7FC4E8,
+      morado: 0x4B2A8C, moradoClaro: 0x8E6FD1, gris: 0xD8D3C8, plinto: 0xE7E2D6, metal: 0xB9B4AA,
+      oscuro: 0x2F3330, alerta: 0xC0392B };
+
+    const cont = this.el;
+    const ancho = () => cont.clientWidth || 1200, alto = () => cont.clientHeight || 760;
+
+    const escena = new THREE.Scene();
+    const cam = new THREE.OrthographicCamera(-30, 30, 30, -30, 0.1, 500);
+    const cajaEscena = new THREE.Box3(new THREE.Vector3(-28.5, 0, -16), new THREE.Vector3(33.5, 13.5, 26));
+    const fijarCam = () => {
+      const a = Math.max(0.3, ancho() / alto());
+      cam.updateMatrixWorld();
+      const inv = cam.matrixWorld.clone().invert();
+      let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+      for (let i = 0; i < 8; i++) {
+        const p = new THREE.Vector3(
+          i & 1 ? cajaEscena.max.x : cajaEscena.min.x,
+          i & 2 ? cajaEscena.max.y : cajaEscena.min.y,
+          i & 4 ? cajaEscena.max.z : cajaEscena.min.z
+        ).applyMatrix4(inv);
+        minX = Math.min(minX, p.x); maxX = Math.max(maxX, p.x);
+        minY = Math.min(minY, p.y); maxY = Math.max(maxY, p.y);
+      }
+      const cx = (minX + maxX) / 2, cy = (minY + maxY) / 2;
+      let hw = ((maxX - minX) / 2) * 1.03, hh = ((maxY - minY) / 2) * 1.05;
+      hw = Math.max(hw, hh * a); hh = hw / a;
+      cam.left = cx - hw; cam.right = cx + hw; cam.top = cy + hh; cam.bottom = cy - hh;
+      cam.updateProjectionMatrix();
+    };
+    cam.position.set(48, 40, 50); cam.lookAt(2, 3, 1); fijarCam();
+
+    const rend = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    rend.setPixelRatio(Math.min(devicePixelRatio, 2));
+    rend.setSize(ancho(), alto());
+    rend.shadowMap.enabled = true; rend.shadowMap.type = THREE.PCFSoftShadowMap;
+    cont.appendChild(rend.domElement);
+
+    const rendEt = new CSS2DRenderer();
+    rendEt.setSize(ancho(), alto());
+    Object.assign(rendEt.domElement.style, { position: 'absolute', inset: '0', pointerEvents: 'none' });
+    this.elEt.appendChild(rendEt.domElement);
+
+    const ctrl = new OrbitControls(cam, rend.domElement);
+    ctrl.enableDamping = true; ctrl.dampingFactor = 0.08;
+    ctrl.minZoom = 0.6; ctrl.maxZoom = 3.4;
+    ctrl.maxPolarAngle = Math.PI * 0.47; ctrl.minPolarAngle = 0.2;
+    ctrl.target.set(2, 3, 1);
+    this.vistaInicial = () => { cam.position.set(48, 40, 50); cam.zoom = 1; ctrl.target.set(2, 3, 1); ctrl.update(); fijarCam(); };
+
+    escena.add(new THREE.HemisphereLight(0xFFFDF6, 0xCFC6B4, 0.9));
+    const sol = new THREE.DirectionalLight(0xFFF6E4, 1.0);
+    sol.position.set(32, 48, 24); sol.castShadow = true; sol.shadow.mapSize.set(2048, 2048);
+    const sc = sol.shadow.camera; sc.left = -55; sc.right = 55; sc.top = 55; sc.bottom = -55; sc.far = 170;
+    sol.shadow.radius = 3; sol.shadow.bias = -0.0006;
+    escena.add(sol);
+    const relleno = new THREE.DirectionalLight(0xE7F0FF, 0.3);
+    relleno.position.set(-30, 24, -26); escena.add(relleno);
+
+    const mat = (color, extra) => new THREE.MeshLambertMaterial(Object.assign({ color }, extra || {}));
+    const caja = (w, h, d, color, x, y, z) => {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat(color));
+      m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; return m;
+    };
+    const cil = (r1, r2, h, color, x, y, z, seg) => {
+      const m = new THREE.Mesh(new THREE.CylinderGeometry(r1, r2, h, seg || 14), mat(color));
+      m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; return m;
+    };
+
+    // ---- etiquetas por capas: marcadores fijos + detalle por bloque ----
+    const detalles = { campo: [], entrada: [], proceso: [], memoria: [], salida: [] };
+    const marcas = {};
+    // ancla CSS2D con desplazamiento en píxeles: separa marcador y etiqueta aunque compartan punto 3D
+    const anclas = [];
+    const ancla = (clase, html, x, y, z, padre, dy) => {
+      const wrap = document.createElement('div');
+      wrap.style.position = 'relative';
+      const d = document.createElement('div');
+      d.className = clase; d.innerHTML = html;
+      d.style.position = 'absolute'; d.style.left = '50%'; d.style.top = '50%';
+      d.style.width = 'max-content';
+      wrap.appendChild(d);
+      const o = new CSS2DObject(wrap); o.position.set(x, y, z); (padre || escena).add(o);
+      const reg = { obj: o, el: d, dy: dy, extra: 0 };
+      d.style.transform = 'translate(-50%, calc(-50% + ' + dy + 'px))';
+      reg.ex = 0; reg.off = dy;
+      anclas.push(reg);
+      return reg;
+    };
+    // Colocación greedy: cada etiqueta prueba posiciones candidatas alrededor de su ancla
+    // y se queda en la primera libre (marcadores primero y con candidatos cercanos).
+    const CAND_MARCA = [[0, -24], [0, -44], [0, 22], [-56, -24], [56, -24], [0, -64], [-56, 20], [56, 20]];
+    const CAND_ET = [[0, 24], [0, 46], [0, -26], [0, 70], [66, 24], [-66, 24], [66, -26], [-66, -26],
+      [0, -50], [100, 22], [-100, 22], [100, -24], [-100, -24], [0, 94], [0, -74],
+      [150, 24], [-150, 24], [150, -30], [-150, -30], [0, 124], [0, -104],
+      [210, 26], [-210, 26], [210, -34], [-210, -34], [150, 90], [-150, 90], [0, 160], [0, -140]];
+    const resolverColisiones = () => {
+      const marco = this.elEt.getBoundingClientRect();
+      const items = anclas.filter((a) => a.obj.visible && a.el.offsetParent);
+      const prio = (a) => (a.el.className.indexOf('marca') === 0 ? 0 : (a.el.style.borderLeftColor ? 2 : 1));
+      items.sort((a, b) => prio(a) - prio(b));
+      const puestos = [], colocados = [];
+      const aire = 6, m = 6;
+      for (const a of items) {
+        const r = a.el.getBoundingClientRect();
+        const cx = r.left + r.width / 2 - (a.ex || 0);
+        const cy = r.top + r.height / 2 - (a.off || 0);
+        const cands = a.el.className.indexOf('marca') === 0 ? CAND_MARCA : CAND_ET;
+        let mejor = null, mejorCoste = Infinity;
+        for (let k = 0; k < cands.length; k++) {
+          const ox = cands[k][0], oy = cands[k][1];
+          let x = cx + ox - r.width / 2, y = cy + oy - r.height / 2;
+          x = Math.min(Math.max(x, marco.left + m), Math.max(marco.left + m, marco.right - m - r.width));
+          y = Math.min(Math.max(y, marco.top + m), Math.max(marco.top + m, marco.bottom - m - r.height));
+          let coste = (Math.abs(ox) + Math.abs(oy)) * 0.12 + k * 0.5;
+          for (const p of puestos) {
+            const w = Math.min(x + r.width + aire, p.x + p.w + aire) - Math.max(x - aire, p.x - aire);
+            const h = Math.min(y + r.height + aire, p.y + p.h + aire) - Math.max(y - aire, p.y - aire);
+            if (w > 0 && h > 0) coste += 1000 + w * h * 0.02;
+          }
+          if (coste < mejorCoste) { mejorCoste = coste; mejor = { x: x, y: y, w: r.width, h: r.height, ox: ox, oy: oy }; }
+          if (coste < 8) break;
+        }
+        puestos.push(mejor);
+        colocados.push({ a: a, cx: cx, cy: cy, rect: mejor });
+      }
+      // pase de relajación para los pocos pares que la colocación greedy no pudo separar
+      for (let paso = 0; paso < 8; paso++) {
+        let quedan = 0;
+        for (let i = 0; i < colocados.length; i++) {
+          for (let j = i + 1; j < colocados.length; j++) {
+            const A = colocados[i].rect, B = colocados[j].rect;
+            const solX = Math.min(A.x + A.w + aire - B.x, B.x + B.w + aire - A.x);
+            const solY = Math.min(A.y + A.h + aire - B.y, B.y + B.h + aire - A.y);
+            if (solX <= 0 || solY <= 0) continue;
+            quedan++;
+            const usarY = solY <= solX;
+            const mag = (usarY ? solY : solX) / 2;
+            const dir = usarY ? (A.y + A.h / 2 <= B.y + B.h / 2 ? 1 : -1) : (A.x + A.w / 2 <= B.x + B.w / 2 ? 1 : -1);
+            if (usarY) { A.y -= dir * mag; B.y += dir * mag; } else { A.x -= dir * mag; B.x += dir * mag; }
+          }
+        }
+        colocados.forEach((c) => {
+          c.rect.x = Math.min(Math.max(c.rect.x, marco.left + m), Math.max(marco.left + m, marco.right - m - c.rect.w));
+          c.rect.y = Math.min(Math.max(c.rect.y, marco.top + m), Math.max(marco.top + m, marco.bottom - m - c.rect.h));
+        });
+        if (!quedan) break;
+      }
+      colocados.forEach((c) => {
+        c.a.ex = c.rect.x + c.rect.w / 2 - c.cx;
+        c.a.off = c.rect.y + c.rect.h / 2 - c.cy;
+        c.a.el.style.transform = 'translate(calc(-50% + ' + c.a.ex.toFixed(1) + 'px), calc(-50% + ' + c.a.off.toFixed(1) + 'px))';
+      });
+    };
+
+    const etiqueta = (html, x, y, z, padre, tier) => {
+      const a = ancla('et', html, x, y, z, padre, 24);
+      if (tier) { a.obj.visible = false; detalles[tier].push(a.obj); }
+      return a;
+    };
+    const marcasObj = {}, flechasObj = [];
+    const marcador = (key, x, y, z, padre) => {
+      const a = ancla('marca', '<i>' + BLOQUES[key].n + '</i>' + BLOQUES[key].nombre, x, y, z, padre, -24);
+      marcas[key] = a.el; marcasObj[key] = a.obj;
+    };
+
+    // ---------- suelo base ----------
+    const base = new THREE.Mesh(new THREE.BoxGeometry(66, 1.6, 50), mat(0xDCD6C8));
+    base.position.set(2, -0.8, 1); base.receiveShadow = true; escena.add(base);
+
+    // ---------- parcela inclinada ----------
+    const parcela = new THREE.Group();
+    parcela.position.set(-11, 0, 1); parcela.rotation.x = -0.055; escena.add(parcela);
+    const tierra = caja(29, 1.4, 22, C.tierra, 0, 0.7, 0);
+    parcela.add(tierra, caja(29.6, 0.5, 22.6, C.tierraOsc, 0, 0.25, 0));
+
+    const filas = [
+      { z: -7.5, color: C.papa, tipo: 'papa' },
+      { z: -3.7, color: C.verde, tipo: 'hoja' },
+      { z: 0.1, color: C.verdeClaro, tipo: 'hoja' },
+      { z: 3.9, color: C.papa, tipo: 'papa' },
+      { z: 7.7, color: C.verde, tipo: 'hoja' }
+    ];
+    const zGoteo = [];
+    filas.forEach((f, i) => {
+      parcela.add(caja(26.5, 1.1, 2.5, C.surco, -0.5, 1.85, f.z));
+      for (let k = 0; k < 11; k++) {
+        const x = -12.5 + k * 2.4;
+        if (f.tipo === 'papa') {
+          const p = new THREE.Mesh(new THREE.IcosahedronGeometry(0.82, 0), mat(f.color));
+          p.position.set(x, 2.85, f.z); p.rotation.y = k * 0.7; p.castShadow = true; parcela.add(p);
+        } else {
+          const c = new THREE.Mesh(new THREE.ConeGeometry(0.72, 1.65, 6), mat(f.color));
+          c.position.set(x, 3.15, f.z); c.rotation.y = k; c.castShadow = true; parcela.add(c);
+        }
+      }
+      const mang = cil(0.13, 0.13, 26.5, 0x3B6B4A, -0.5, 2.55, f.z - 1.15, 8);
+      mang.rotation.z = Math.PI / 2; parcela.add(mang);
+      zGoteo.push(f.z - 1.15);
+    });
+
+    const muro = new THREE.Group(); parcela.add(muro);
+    for (let fila = 0; fila < 4; fila++)
+      for (let k = 0; k < 15; k++) {
+        const p = caja(1.5 + (k % 3) * 0.4, 0.85, 1.5 + (fila % 2) * 0.2, fila % 2 ? C.piedra : C.piedra2,
+          -14 + k * 2 + (fila % 2 ? 0.5 : 0), 1.5 + fila * 0.86, -11.6);
+        p.rotation.y = (k % 4) * 0.05; muro.add(p);
+      }
+    etiqueta('<b>Muro de piedra andino</b><small>contención del andén</small>', -12, 7.4, -12.4, parcela, 'campo');
+    etiqueta('<b>Parcela 500 m²</b><small>camellones · papa + hortalizas · pendiente 4°</small>', -9, 4.4, 10.8, parcela, 'campo');
+    etiqueta('<b>Riego por goteo</b><small>línea principal + lateral por camellón</small>', 4, 3.4, 12.4, parcela, 'campo');
+    marcador('campo', -9, 9.6, -1, parcela);
+
+    // gotas de riego
+    const gotaGeo = new THREE.SphereGeometry(0.17, 7, 6);
+    const gotaMat = new THREE.MeshLambertMaterial({ color: C.aguaClara, transparent: true, opacity: 0.92 });
+    const gotas = [];
+    for (let i = 0; i < 90; i++) {
+      const g = new THREE.Mesh(gotaGeo, gotaMat);
+      g.userData = { x: -12.5 + Math.random() * 25, z: zGoteo[i % zGoteo.length], t: Math.random() };
+      g.position.set(g.userData.x, 2.4, g.userData.z); g.visible = false;
+      parcela.add(g); gotas.push(g);
+    }
+    const charcos = zGoteo.map((z) => {
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(26, 1.6), new THREE.MeshLambertMaterial({ color: C.agua, transparent: true, opacity: 0 }));
+      m.rotation.x = -Math.PI / 2; m.position.set(-0.5, 1.46, z - 1.1); parcela.add(m); return m;
+    });
+
+    // ---------- plinto de bloque (zona de diagrama) ----------
+    const plinto = (w, d, x, z) => {
+      const g = new THREE.Group(); g.position.set(x, 0, z);
+      g.add(caja(w, 0.5, d, C.plinto, 0, 0.25, 0));
+      g.add(caja(w + 0.7, 0.22, d + 0.7, C.morado, 0, 0.09, 0));
+      escena.add(g); return g;
+    };
+
+    // ---------- 1 ENTRADA ----------
+    const gEntrada = new THREE.Group(); escena.add(gEntrada);
+    const sensor = (x, z, colorLed) => {
+      const g = new THREE.Group(); g.position.set(x, 0, z);
+      const varilla = cil(0.16, 0.16, 4.2, C.metal, 0, 2.1, 0, 10);
+      const cabeza = caja(1.5, 1.1, 0.9, C.oscuro, 0, 4.6, 0);
+      const led = caja(0.42, 0.42, 0.14, colorLed, 0, 4.6, 0.5);
+      const punta = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.8, 8), mat(C.metal));
+      punta.position.set(0, -0.1, 0); punta.rotation.x = Math.PI;
+      g.add(varilla, cabeza, led, punta);
+      g.userData.destacable = [cabeza, led, varilla];
+      g.userData.led = led;
+      return g;
+    };
+    const sHum = sensor(-19, 5, 0x7FC4E8);
+    const sTemp = sensor(-5.5, 9.4, 0xE39B4A);
+    gEntrada.add(sHum, sTemp);
+    const etHum = etiqueta('<b>Sensor de humedad del suelo</b><small>F01 · 0–100 % · lectura: 38 %</small>', -19, 6.5, 5, null, 'entrada');
+    const etTemp = etiqueta('<b>Sensor de temperatura ambiente</b><small>F02 · °C · lectura: 24 °C</small>', -5.5, 6.5, 9.4, null, 'entrada');
+    marcador('entrada', -19, 6.5, 5);
+
+    // ---------- 2 PROCESAMIENTO · CPU con el chasis abierto ----------
+    const pProceso = plinto(15, 11, 15, -7);
+    const gProceso = new THREE.Group(); gProceso.position.set(15, 0.5, -7); escena.add(gProceso);
+
+    // chasis abierto: sólo base y paredes bajas, para que se vea el interior
+    const placa = caja(12.6, 0.45, 8.4, 0xF1EEE5, 0, 0.22, 0);
+    gProceso.add(placa);
+    gProceso.add(caja(12.6, 0.8, 0.32, C.morado, 0, 0.62, 4.04));
+    gProceso.add(caja(12.6, 0.8, 0.32, C.morado, 0, 0.62, -4.04));
+    gProceso.add(caja(0.32, 0.8, 8.4, C.morado, -6.14, 0.62, 0));
+    gProceso.add(caja(0.32, 0.8, 8.4, C.morado, 6.14, 0.62, 0));
+    gProceso.add(caja(11.6, 0.18, 7.4, 0x2E5B3A, 0, 0.54, 0));
+
+    // zócalo del procesador
+    gProceso.add(caja(6.4, 0.3, 4.8, 0x23262A, -2.6, 0.78, 0));
+    // unidad de control y unidad aritmético-lógica, las dos mitades de la CPU
+    const uc = caja(2.5, 0.95, 3.6, C.morado, -4.0, 1.4, 0);
+    const alu = caja(2.5, 0.95, 3.6, C.agua, -1.2, 1.4, 0);
+    gProceso.add(uc, alu);
+    // banco de registros: PC, IR, MAR, ACC y banderas
+    const REGS = ['PC', 'IR', 'MAR', 'ACC', 'Z N C'];
+    const registros = REGS.map((_, i) => {
+      const m = caja(0.8, 0.8, 3.2, 0xC9A24A, 1.6 + i * 0.95, 1.32, 0);
+      gProceso.add(m); return m;
+    });
+    // cristal de reloj: marca el ritmo del ciclo de instrucción
+    const reloj = caja(0.9, 0.45, 0.9, C.metal, -5.3, 1.15, 3.1);
+    gProceso.add(reloj);
+    const ledCtrl = new THREE.Mesh(new THREE.SphereGeometry(0.3, 12, 10), mat(C.verde));
+    ledCtrl.position.set(5.6, 1.1, -3.1); gProceso.add(ledCtrl);
+
+    gProceso.userData.destacable = [uc, alu, placa].concat(registros);
+    etiqueta('<b>Unidad de control (UC)</b><small>decodifica la instrucción y activa las señales</small>', -4.0, 2.6, 0, gProceso, 'proceso');
+    etiqueta('<b>ALU</b><small>resta, desplaza, suma y compara con los umbrales</small>', -1.2, 2.6, 0, gProceso, 'proceso');
+    etiqueta('<b>Banco de registros</b><small>PC · IR · MAR · ACC · banderas Z N C</small>', 3.5, 2.5, 0, gProceso, 'proceso');
+    etiqueta('<b>Reloj del sistema</b><small>un ciclo por micro-operación</small>', -5.3, 1.9, 3.1, gProceso, 'proceso');
+    marcador('proceso', 0, 5.6, 0, gProceso);
+
+    // ---------- 3 MEMORIA · ROM, RAM y almacenamiento no volátil ----------
+    const pMemoria = plinto(11, 10, 30, 9);
+    const gMemoria = new THREE.Group(); gMemoria.position.set(30, 0.5, 9); escena.add(gMemoria);
+    gMemoria.add(caja(8.8, 0.45, 7.8, 0xE9E5D9, 0, 0.22, 0));
+    const rom = caja(2.4, 1.9, 5.4, 0x6B45B8, -2.7, 1.4, 0);
+    const ram = caja(2.4, 1.9, 5.4, C.agua, 0.1, 1.4, 0);
+    gMemoria.add(rom, ram);
+    // patillas de los dos chips
+    for (let i = 0; i < 8; i++) {
+      gMemoria.add(caja(0.16, 0.12, 0.5, C.metal, -3.9, 0.6, -2.2 + i * 0.63));
+      gMemoria.add(caja(0.16, 0.12, 0.5, C.metal, 1.3, 0.6, -2.2 + i * 0.63));
+    }
+    // almacenamiento no volátil: conserva parámetros e historial sin energía
+    const discos = [];
+    for (let i = 0; i < 3; i++) {
+      const d = cil(1.35, 1.35, 0.34, i === 1 ? 0xF4F1EA : 0xCFC7DE, 3.1, 0.75 + i * 0.42, 0, 20);
+      discos.push(d); gMemoria.add(d);
+    }
+    gMemoria.userData.destacable = [rom, ram].concat(discos);
+    etiqueta('<b>ROM · programa</b><small>20 instrucciones desde la dirección 20h · no volátil</small>', -2.7, 3.1, 0, gMemoria, 'memoria');
+    etiqueta('<b>RAM · datos</b><small>lecturas, déficit, minutos y litros · volátil</small>', 0.1, 3.1, 0, gMemoria, 'memoria');
+    etiqueta('<b>Almacenamiento no volátil</b><small>F05 umbrales · F06 historial semanal</small>', 3.1, 2.4, 0, gMemoria, 'memoria');
+    marcador('memoria', 0, 5.4, 0, gMemoria);
+
+    // ---------- 4 SALIDA ----------
+    const pSalida = plinto(9.5, 7.5, 13, 12);
+    const gSalida = new THREE.Group(); gSalida.position.set(13, 0.5, 12); escena.add(gSalida);
+    const cuerpoV = cil(1.35, 1.35, 2.6, 0xB5AFA5, 0, 1.8, 0, 18);
+    const bobina = caja(2.2, 1.9, 2.2, C.verde, 0, 3.5, 0);
+    const volante = cil(0.95, 0.95, 0.3, 0x8E8880, 0, 4.6, 0, 6);
+    const radios = new THREE.Group(); radios.position.set(0, 4.62, 0);
+    for (let i = 0; i < 3; i++) { const r = caja(2.2, 0.14, 0.24, 0x6F6A63, 0, 0, 0); r.rotation.y = i * Math.PI / 3; radios.add(r); }
+    const tuboIzq = cil(0.6, 0.6, 5.5, C.metal, -3.4, 1.8, 0, 14); tuboIzq.rotation.z = Math.PI / 2;
+    const tuboDer = cil(0.6, 0.6, 5, C.metal, 3.2, 1.8, 0, 14); tuboDer.rotation.z = Math.PI / 2;
+    gSalida.add(cuerpoV, bobina, volante, radios, tuboIzq, tuboDer);
+    gSalida.userData.destacable = [cuerpoV, bobina, volante];
+    etiqueta('<b>Electroválvula</b><small>F08 · apertura por el tiempo calculado</small>', 0, 6.4, 0, gSalida, 'salida');
+    marcador('salida', 0, 6.4, 0, gSalida);
+
+    // manguera principal: válvula → parcela
+    const curvaMang = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(9.2, 2.3, 12), new THREE.Vector3(2, 2.3, 12.8),
+      new THREE.Vector3(-6, 2.5, 12.4), new THREE.Vector3(-11, 2.7, 9.6),
+      new THREE.Vector3(-11.4, 2.8, 2)
+    ]);
+    const mangueraPrincipal = new THREE.Mesh(new THREE.TubeGeometry(curvaMang, 70, 0.3, 10, false), mat(0x3B6B4A));
+    mangueraPrincipal.castShadow = true; escena.add(mangueraPrincipal);
+
+    // ---------- reservorio comunal ----------
+    const gRes = new THREE.Group(); gRes.position.set(29, 0, 21); escena.add(gRes);
+    gRes.add(cil(4.6, 4.9, 3.2, C.piedra, 0, 1.6, 0, 24), cil(4.1, 4.1, 0.4, C.agua, 0, 3.05, 0, 24));
+    const brilloRes = cil(3, 3, 0.1, C.aguaClara, 0, 3.3, 0, 24); gRes.add(brilloRes);
+    etiqueta('<b>Reservorio comunal</b><small>≈ 6 m³ · captación de manantial · por gravedad</small>', 0, 5.7, 0, gRes, 'campo');
+    const curvaTub = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(25.3, 1.9, 20.3), new THREE.Vector3(21, 1.9, 17.5), new THREE.Vector3(17.4, 2.3, 12.5)
+    ]);
+    const tuberia = new THREE.Mesh(new THREE.TubeGeometry(curvaTub, 40, 0.42, 10, false), mat(0x8E8880));
+    tuberia.castShadow = true; escena.add(tuberia);
+    etiqueta('<b>Tubería de conducción</b>', 21, 3.6, 18, null, 'campo');
+
+    // agua visible dentro de tubería y manguera
+    const flujo = [];
+    const nFlujo = 26;
+    for (let i = 0; i < nFlujo; i++) {
+      const s = new THREE.Mesh(new THREE.SphereGeometry(0.23, 8, 6), new THREE.MeshLambertMaterial({ color: C.aguaClara }));
+      s.userData.t = i / nFlujo; s.visible = false; escena.add(s); flujo.push(s);
+    }
+
+    // ---------- señales punteadas sensores → controlador ----------
+    const puntos = (a, b, color) => {
+      const g = new THREE.Group();
+      const va = new THREE.Vector3().fromArray(a), vb = new THREE.Vector3().fromArray(b);
+      for (let i = 0; i <= 22; i++) {
+        const t = i / 22, p = va.clone().lerp(vb, t);
+        p.y += Math.sin(t * Math.PI) * 3.4;
+        const s = new THREE.Mesh(new THREE.SphereGeometry(0.17, 6, 5), mat(color));
+        s.position.copy(p); g.add(s);
+      }
+      escena.add(g); return g;
+    };
+    const senal1 = puntos([-19, 5.2, 5], [11.5, 4.6, -6], C.aguaClara);
+    const senal2 = puntos([-5.5, 5.2, 9.4], [11.5, 4.6, -5], 0xE39B4A);
+
+    // ---------- los tres buses del sistema ----------
+    const BUSES = [
+      { key: 'dir', nombre: 'BUS DE DIRECCIONES', color: 0x4B2A8C, y: 4.7, detalle: '8 bits · 256 posiciones direccionables' },
+      { key: 'dat', nombre: 'BUS DE DATOS', color: 0x2E86C1, y: 4.0, detalle: '8 bits · un byte por transferencia' },
+      { key: 'ctl', nombre: 'BUS DE CONTROL', color: 0xE39B4A, y: 3.3, detalle: 'LEER · ESCRIBIR · RELOJ · INT' }
+    ];
+    const busObjs = {}, busMallas = [];
+    BUSES.forEach((b) => {
+      const haciaMem = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(20.8, 1.7, -6.2), new THREE.Vector3(22.6, b.y, -4.8),
+        new THREE.Vector3(24.8, b.y, 0.6), new THREE.Vector3(26.4, b.y, 6.0),
+        new THREE.Vector3(26.8, 2.1, 8.2)
+      ]);
+      const haciaES = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(15.4, 1.7, -3.0), new THREE.Vector3(15.6, b.y, -0.4),
+        new THREE.Vector3(14.8, b.y, 4.2), new THREE.Vector3(13.9, b.y, 7.6),
+        new THREE.Vector3(13.5, 2.5, 9.4)
+      ]);
+      const curvas = [haciaMem, haciaES];
+      const mallas = curvas.map((c) => {
+        const m = new THREE.Mesh(new THREE.TubeGeometry(c, 64, 0.17, 8, false), mat(b.color));
+        m.castShadow = true; escena.add(m); busMallas.push(m); return m;
+      });
+      // pulsos: los bits que viajan por el carril cuando ese bus está activo
+      const pulsos = [];
+      for (let i = 0; i < 10; i++) {
+        const s = new THREE.Mesh(new THREE.SphereGeometry(0.3, 10, 8), mat(0xFFFFFF));
+        s.userData = { curva: curvas[i % 2], t: (i / 10) % 1 };
+        s.visible = false; escena.add(s); pulsos.push(s);
+      }
+      busObjs[b.key] = { mallas, pulsos, color: b.color, base: b.color };
+      const p = haciaMem.getPointAt(0.45);
+      etiqueta('<b>' + b.nombre + '</b><small>' + b.detalle + '</small>', p.x, p.y + 0.7, p.z, null, 'buses');
+    });
+    marcador('buses', 24.0, 6.4, 1.0);
+
+    // rótulos permanentes del recorrido entrada → proceso → memoria → salida
+    const rotulo = (texto, x, y, z) => {
+      const reg = ancla('et', '<b>' + texto + '</b>', x, y, z, null, 0);
+      reg.el.style.borderLeftColor = '#8E6FD1';
+      flechasObj.push(reg.obj);
+    };
+    rotulo('ENTRADA → CPU', -3.5, 10.4, 1.5);
+    rotulo('CPU → MEMORIA', 23.8, 8.2, -1.5);
+    rotulo('CPU → SALIDA', 11.4, 8.2, 4.0);
+
+    // ---------- panel flotante ----------
+    const gPantalla = new THREE.Group(); gPantalla.position.set(13, 0, 17.5); escena.add(gPantalla);
+    gPantalla.add(cil(0.3, 0.3, 8.5, C.metal, 0, 4.25, 0, 10));
+    const marco = caja(6.4, 4.2, 0.4, 0x2F3330, 0, 8.4, 0);
+    marco.rotation.x = -0.22; gPantalla.add(marco);
+    const pantallaMesh = new THREE.Mesh(new THREE.PlaneGeometry(5.6, 3.4), new THREE.MeshBasicMaterial({ color: 0x2E86C1 }));
+    pantallaMesh.position.set(0, 8.4, 0.26); pantallaMesh.rotation.x = -0.22; gPantalla.add(pantallaMesh);
+    for (let i = 0; i < 3; i++) {
+      const b = new THREE.Mesh(new THREE.PlaneGeometry(3.2 - i * 0.8, 0.34), new THREE.MeshBasicMaterial({ color: 0xE8EDE6, transparent: true, opacity: 0.75 }));
+      b.position.set(-0.8 + i * 0.4, 8.1 - i * 0.7, 0.3); b.rotation.x = -0.22; gPantalla.add(b);
+    }
+    etiqueta('<b>Panel informativo en parcela</b><small>F07 · estado · humedad dec/bin/hex · litros · ahorro</small>', 0, 11.4, 0, gPantalla, 'salida');
+
+    // ---------- interacción ----------
+    const grupos = [
+      { key: 'entrada', objs: [sHum, sTemp], destacables: [].concat(sHum.userData.destacable, sTemp.userData.destacable) },
+      { key: 'proceso', objs: [gProceso], destacables: gProceso.userData.destacable },
+      { key: 'memoria', objs: [gMemoria], destacables: gMemoria.userData.destacable },
+      { key: 'salida', objs: [gSalida, gPantalla], destacables: gSalida.userData.destacable.concat([marco]) },
+      { key: 'buses', objs: busMallas, destacables: [] },
+      { key: 'campo', objs: [parcela, gRes], destacables: [] }
+    ];
+    const sinEscala = { campo: 1, buses: 1 };
+    const originales = new Map();
+    grupos.forEach((g) => g.objs.forEach((o) => o.traverse((m) => { if (m.isMesh) { m.userData.bloque = g.key; originales.set(m, m.material); } })));
+    const zonas = { proceso: pProceso, memoria: pMemoria, salida: pSalida };
+    Object.keys(zonas).forEach((k) => zonas[k].traverse((m) => { if (m.isMesh) m.userData.bloque = k; }));
+
+    const matDestaque = new THREE.MeshLambertMaterial({ color: C.morado, emissive: 0x2A1050 });
+    let activo = null;
+    const pintar = (key) => {
+      activo = key;
+      grupos.forEach((g) => {
+        const on = g.key === key;
+        g.objs.forEach((o) => o.traverse((m) => {
+          if (!m.isMesh) return;
+          m.material = on && g.destacables.indexOf(m) >= 0 ? matDestaque : originales.get(m);
+        }));
+        if (!sinEscala[g.key]) g.objs.forEach((o) => o.scale.setScalar(on ? 1.05 : 1));
+      });
+      Object.keys(zonas).forEach((k) => { zonas[k].children[1].material.color.setHex(k === key ? C.morado : 0xC9C1B2); });
+      Object.keys(marcas).forEach((k) => marcas[k].classList.toggle('on', k === key));
+      const todo = this.state.todo, ocultar = this.state.ocultar;
+      if (todo && !ocultar) this.elEt.setAttribute('data-compacto', '1'); else this.elEt.removeAttribute('data-compacto');
+      if (ocultar) {
+        anclas.forEach((a) => { a.obj.visible = false; });
+      } else if (todo) {
+        anclas.forEach((a) => { a.obj.visible = true; });
+      } else {
+        const señalado = this.state.hover;
+        anclas.forEach((a) => { a.obj.visible = false; });
+        if (señalado) {
+          if (marcasObj[señalado]) marcasObj[señalado].visible = true;
+          (detalles[señalado] || []).forEach((o) => { o.visible = true; });
+          flechasObj.forEach((o) => { o.visible = true; });
+        }
+      }
+    };
+
+    const rc = new THREE.Raycaster(); const nudo = new THREE.Vector2();
+    const detectar = (ev) => {
+      const r = rend.domElement.getBoundingClientRect();
+      nudo.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1);
+      rc.setFromCamera(nudo, cam);
+      const hits = rc.intersectObjects(escena.children, true);
+      for (const h of hits) if (h.object.userData.bloque) return h.object.userData.bloque;
+      return null;
+    };
+    const onMove = (ev) => {
+      const k = detectar(ev);
+      rend.domElement.style.cursor = k ? 'pointer' : 'grab';
+      if (k !== this.state.hover) this.setState({ hover: k, bloque: k || this.state.bloque });
+    };
+    const onSalir = () => { if (this.state.hover) this.setState({ hover: null }); };
+    const onClick = (ev) => { const k = detectar(ev); if (k) this.setState({ bloque: k, hover: k }); };
+    rend.domElement.addEventListener('pointermove', onMove);
+    rend.domElement.addEventListener('pointerleave', onSalir);
+    rend.domElement.addEventListener('click', onClick);
+
+    const onResize = () => { fijarCam(); rend.setSize(ancho(), alto()); rendEt.setSize(ancho(), alto()); };
+    addEventListener('resize', onResize);
+
+    // ---------- aplicar estado ----------
+    // registros que participan en cada micro-operación del ciclo
+    const REGACT = [[0, 2], [2], [0, 1], [1], [3], [3, 4]];
+    const matUC = originales.get(uc), matALU = originales.get(alu);
+    const matReg = registros.map((m) => originales.get(m));
+    let r = evaluar(this.state.humedad, this.state.temp);
+    this.aplicar = () => {
+      r = evaluar(this.state.humedad, this.state.temp);
+      const abierta = r.minutos > 0;
+      bobina.material.color.setHex(abierta ? (r.alerta ? C.alerta : C.agua) : C.verde);
+      volante.material.color.setHex(abierta ? C.aguaClara : 0x8E8880);
+      ledCtrl.material.color.setHex(abierta ? (r.alerta ? C.alerta : C.agua) : C.verde);
+      etHum.el.innerHTML = '<b>Sensor de humedad del suelo</b><small>F01 · sin signo · ' + this.state.humedad + ' = ' + r.binario + ' = ' + r.hex + 'h</small>';
+      etTemp.el.innerHTML = '<b>Sensor de temperatura ambiente</b><small>F02 · complemento a 2 · ' + this.state.temp + ' = ' + r.binT + ' = ' + r.hexT + 'h</small>';
+
+      // el ciclo de instrucción ilumina la UC, la ALU, los registros y el bus en uso
+      const paso = this.state.paso % CICLO.length, mc = CICLO[paso];
+      matUC.emissive.setHex(mc.fase === 'BUSCAR' || mc.fase === 'DECODIFICAR' ? 0x2A1050 : 0x000000);
+      matALU.emissive.setHex(mc.fase === 'EJECUTAR' ? 0x10344F : 0x000000);
+      matReg.forEach((m, i) => m.emissive.setHex(REGACT[paso].indexOf(i) >= 0 ? 0x4A3608 : 0x000000));
+      Object.keys(busObjs).forEach((k) => {
+        const on = mc.bus === k;
+        busObjs[k].mallas.forEach((m) => { const mm = originales.get(m) || m.material; mm.emissive.setHex(on ? busObjs[k].base : 0x000000); });
+        busObjs[k].pulsos.forEach((s) => { s.visible = on; s.material.color.setHex(busObjs[k].base); });
+      });
+
+      pintar(this.state.todo || this.state.ocultar ? this.state.bloque : this.state.hover);
+      pantallaMesh.material.color.set(r.color);
+    };
+    this.aplicar();
+
+    // ---------- bucle ----------
+    let t0 = performance.now();
+    const bucle = () => {
+      if (!activoAun()) { rend.dispose(); return; }
+      this.raf = requestAnimationFrame(bucle);
+      const t = performance.now(), dt = Math.min(0.05, (t - t0) / 1000); t0 = t;
+      if (this.state.girando) {
+        ctrl.target.set(2, 3, 1);
+        const a = 0.12 * dt, p = cam.position;
+        cam.position.set(p.x * Math.cos(a) - p.z * Math.sin(a), p.y, p.x * Math.sin(a) + p.z * Math.cos(a));
+      }
+      const inten = r.intensidad;
+      // mecanismo: volante girando y agua corriendo cuando la válvula abre
+      radios.rotation.y += dt * inten * 5.5;
+      const nAgua = Math.round(inten * flujo.length);
+      flujo.forEach((s, i) => {
+        s.visible = i < nAgua;
+        if (!s.visible) return;
+        s.userData.t = (s.userData.t + dt * (0.16 + inten * 0.2)) % 1;
+        const tt = s.userData.t;
+        const p = tt < 0.32 ? curvaTub.getPointAt(tt / 0.32) : curvaMang.getPointAt((tt - 0.32) / 0.68);
+        s.position.copy(p);
+      });
+      gotas.forEach((g, i) => {
+        const on = i < Math.round(inten * gotas.length);
+        g.visible = on;
+        if (!on) return;
+        g.userData.t += dt * (1.1 + inten * 1.6);
+        if (g.userData.t > 1) { g.userData.t -= 1; g.userData.x = -12.5 + Math.random() * 25; }
+        g.position.set(g.userData.x, 2.45 - g.userData.t * 0.95, g.userData.z);
+      });
+      const objetivo = inten * 0.42;
+      charcos.forEach((c, i) => {
+        c.material.opacity += (objetivo * (0.75 + 0.25 * Math.sin(t / 700 + i)) - c.material.opacity) * 0.06;
+      });
+      brilloRes.position.y = 3.3 + Math.sin(t / 900) * 0.05;
+      discos.forEach((d, i) => { d.rotation.y += dt * (0.5 + i * 0.2); });
+      ledCtrl.scale.setScalar(0.85 + 0.25 * Math.abs(Math.sin(t / 420)));
+      reloj.scale.setScalar(0.9 + 0.18 * Math.abs(Math.sin(t / 230)));
+      sHum.userData.led.material.color.setHex(0x7FC4E8);
+      const pulso = (g, i) => g.children.forEach((s, k) => s.scale.setScalar(0.7 + 0.6 * Math.max(0, Math.sin(t / (260 + i * 40) - k * 0.5))));
+      pulso(senal1, 0); pulso(senal2, 1);
+
+      // bits viajando por el bus activo en esta micro-operación
+      Object.keys(busObjs).forEach((k) => busObjs[k].pulsos.forEach((s) => {
+        if (!s.visible) return;
+        s.userData.t = (s.userData.t + dt * 0.6) % 1;
+        s.position.copy(s.userData.curva.getPointAt(s.userData.t));
+      }));
+
+      // reloj del sistema: una micro-operación por tic, una instrucción cada seis
+      this.tCiclo = (this.tCiclo || 0) + dt;
+      if (this.tCiclo > 0.45) {
+        this.tCiclo = 0;
+        const largo = traza(this.state.humedad, r).length;
+        let p = this.state.paso + 1, ins = this.state.instr;
+        if (p >= CICLO.length) { p = 0; ins = (ins + 1) % largo; }
+        this.setState({ paso: p, instr: ins });
+      }
+
+      ctrl.update();
+      rend.render(escena, cam);
+      rendEt.render(escena, cam);
+      resolverColisiones();
+    };
+    bucle();
+
+    this.limpiar = () => {
+      cancelAnimationFrame(this.raf);
+      removeEventListener('resize', onResize);
+      rend.domElement.removeEventListener('pointermove', onMove);
+      rend.domElement.removeEventListener('pointerleave', onSalir);
+      rend.domElement.removeEventListener('click', onClick);
+      rend.dispose();
+    };
+  }
+}
+</script>
+</body>
+</html>

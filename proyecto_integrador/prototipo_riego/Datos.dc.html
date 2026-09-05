@@ -1,0 +1,220 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; padding: 0; background: #F4F1EA; }
+  a { color: #4B2A8C; } a:hover { color: #6B45B8; }
+</style>
+</helmet>
+
+<div style="width: 1440px; height: 900px; box-sizing: border-box; padding: 26px 30px; background: radial-gradient(120% 90% at 40% 6%, #FBFAF6 0%, #EDE8DE 68%, #E3DBCD 100%); font-family: Barlow, Helvetica, sans-serif; color: #2B2A28; display: flex; flex-direction: column; gap: 16px;">
+
+  <div>
+    <div style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: .2em; color: #4B2A8C; margin-bottom: 6px;">SEMANA 2 · REPRESENTACIÓN DE DATOS EN EL COMPUTADOR</div>
+    <h1 style="margin: 0; font-size: 30px; font-weight: 600; letter-spacing: -.01em;">Cómo guarda el controlador una lectura del huerto</h1>
+    <p style="margin: 6px 0 0; font-size: 13.5px; line-height: 1.5; color: #5C574F; max-width: 900px; text-wrap: pretty;">La humedad nunca es negativa, así que ocupa un byte sin signo. La temperatura de Chincheros sí baja de cero por la noche, y por eso se guarda con signo. Mueve las lecturas y observa qué cambia en los ocho bits.</p>
+  </div>
+
+  <div style="display: grid; grid-template-columns: minmax(0, 1fr) 470px; gap: 18px; flex: 1; min-height: 0;">
+
+    <div style="display: flex; flex-direction: column; gap: 16px; min-height: 0;">
+
+      <!-- humedad, sin signo -->
+      <div style="background: rgba(255,255,255,.94); border: 1px solid rgba(75,42,140,.22); border-radius: 6px; padding: 16px 18px 18px; box-shadow: 0 10px 26px rgba(70,60,45,.1); display: flex; flex-direction: column; gap: 12px;">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px;">
+          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: .18em; color: #4B2A8C;">F01 · HUMEDAD DEL SUELO · ENTERO SIN SIGNO</span>
+          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #9A938A;">rango 0 – 255</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 18px;">
+          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 30px; font-weight: 600; color: #2E86C1; min-width: 84px;">{{ humTxt }}</span>
+          <input type="range" min="0" max="100" step="1" value="{{ hum }}" onChange="{{ onHum }}" style="flex: 1; height: 22px; cursor: pointer; accent-color: #2E86C1;">
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px;">
+          <sc-for list="{{ bitsHum }}" as="b" hint-placeholder-count="8">
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 8px 0 7px; border-radius: 4px; background: {{ b.fondo }}; border: 1px solid {{ b.borde }};">
+              <span style="font-family: 'IBM Plex Mono', monospace; font-size: 19px; font-weight: 600; color: {{ b.color }};">{{ b.v }}</span>
+              <span style="font-family: 'IBM Plex Mono', monospace; font-size: 9px; color: {{ b.pesoColor }};">{{ b.peso }}</span>
+            </div>
+          </sc-for>
+        </div>
+        <div style="font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; color: #5C574F; background: rgba(46,134,193,.07); border-radius: 4px; padding: 9px 11px;">{{ sumaHum }}</div>
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;">
+          <sc-for list="{{ basesHum }}" as="x" hint-placeholder-count="3">
+            <div style="display: flex; flex-direction: column; gap: 2px;">
+              <span style="font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: .1em; color: #9A938A;">{{ x.n }}</span>
+              <span style="font-family: 'IBM Plex Mono', monospace; font-size: 16px; font-weight: 600; color: #2B2A28;">{{ x.v }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <!-- temperatura, con signo -->
+      <div style="background: rgba(255,255,255,.94); border: 1px solid rgba(180,85,43,.25); border-radius: 6px; padding: 16px 18px 18px; box-shadow: 0 10px 26px rgba(70,60,45,.1); display: flex; flex-direction: column; gap: 12px; flex: 1; min-height: 0;">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px;">
+          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: .18em; color: #B4552B;">F02 · TEMPERATURA AMBIENTE · ENTERO CON SIGNO</span>
+          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #9A938A;">rango −128 – 127</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 18px;">
+          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 30px; font-weight: 600; color: #B4552B; min-width: 84px;">{{ tmpTxt }}</span>
+          <input type="range" min="-20" max="40" step="1" value="{{ tmp }}" onChange="{{ onTmp }}" style="flex: 1; height: 22px; cursor: pointer; accent-color: #B4552B;">
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <sc-for list="{{ metodos }}" as="m" hint-placeholder-count="3">
+            <div style="display: grid; grid-template-columns: 190px 160px minmax(0, 1fr); gap: 14px; align-items: center; padding: 9px 11px; border-radius: 4px; background: {{ m.fondo }}; border: 1px solid {{ m.borde }};">
+              <div style="display: flex; flex-direction: column; gap: 1px;">
+                <span style="font-size: 12.5px; font-weight: 600; color: {{ m.titColor }};">{{ m.n }}</span>
+                <span style="font-size: 10.5px; color: #7D766C;">{{ m.sub }}</span>
+              </div>
+              <span style="font-family: 'IBM Plex Mono', monospace; font-size: 15px; font-weight: 600; letter-spacing: .06em; color: {{ m.binColor }};">{{ m.bin }}</span>
+              <span style="font-size: 11.5px; line-height: 1.4; color: #5C574F; text-wrap: pretty;">{{ m.nota }}</span>
+            </div>
+          </sc-for>
+        </div>
+        <div style="font-size: 12px; line-height: 1.5; color: #5C574F; background: rgba(180,85,43,.07); border-radius: 4px; padding: 10px 12px; text-wrap: pretty;">{{ notaC2 }}</div>
+      </div>
+
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 16px; min-height: 0;">
+
+      <!-- parámetros guardados -->
+      <div style="background: rgba(20,26,24,.96); border: 1px solid rgba(127,196,232,.45); border-radius: 6px; padding: 15px 16px 16px; box-shadow: 0 14px 30px rgba(30,40,35,.2); font-family: 'IBM Plex Mono', monospace; color: #E8EDE6;">
+        <div style="font-size: 9px; letter-spacing: .18em; color: #7FC4E8; margin-bottom: 11px;">F05 · PARÁMETROS EN MEMORIA NO VOLÁTIL</div>
+        <div style="display: grid; grid-template-columns: minmax(0, 1fr) 44px 92px 34px; gap: 6px 10px; font-size: 10.5px; color: #6E7A70; padding-bottom: 6px; border-bottom: 1px solid rgba(255,255,255,.12);">
+          <span>parámetro</span><span style="text-align: right;">dec</span><span style="text-align: right;">binario</span><span style="text-align: right;">hex</span>
+        </div>
+        <sc-for list="{{ tabla }}" as="p" hint-placeholder-count="6">
+          <div style="display: grid; grid-template-columns: minmax(0, 1fr) 44px 92px 34px; gap: 6px 10px; align-items: baseline; font-size: 11px; padding: 7px 0; border-bottom: 1px solid rgba(255,255,255,.07);">
+            <span style="font-family: Barlow, sans-serif; font-size: 12px; color: #C8D0C6;">{{ p.n }}</span>
+            <span style="text-align: right; color: #E8EDE6;">{{ p.dec }}</span>
+            <span style="text-align: right; color: #7FC4E8; letter-spacing: .05em;">{{ p.bin }}</span>
+            <span style="text-align: right; color: #E8EDE6;">{{ p.hex }}</span>
+          </div>
+        </sc-for>
+      </div>
+
+      <!-- códigos alfanuméricos -->
+      <div style="background: rgba(255,255,255,.94); border: 1px solid rgba(75,42,140,.22); border-radius: 6px; padding: 15px 17px 17px; box-shadow: 0 10px 26px rgba(70,60,45,.1); display: flex; flex-direction: column; gap: 11px; flex: 1; min-height: 0;">
+        <div style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: .18em; color: #4B2A8C;">CÓDIGOS ALFANUMÉRICOS · EL MENSAJE DEL PANEL</div>
+        <p style="margin: 0; font-size: 12px; line-height: 1.5; color: #5C574F; text-wrap: pretty;">El panel no guarda letras: guarda números. Cada carácter del mensaje viaja por el bus de datos como un byte ASCII.</p>
+        <div style="font-family: 'IBM Plex Mono', monospace; font-size: 17px; font-weight: 600; color: {{ msgColor }}; letter-spacing: .06em;">{{ mensaje }}</div>
+        <div style="display: flex; flex-wrap: wrap; gap: 5px;">
+          <sc-for list="{{ ascii }}" as="c" hint-placeholder-count="9">
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 1px; min-width: 34px; padding: 6px 4px; border-radius: 3px; background: rgba(75,42,140,.07); border: 1px solid rgba(75,42,140,.16);">
+              <span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600; color: #4B2A8C;">{{ c.ch }}</span>
+              <span style="font-family: 'IBM Plex Mono', monospace; font-size: 8.5px; color: #7D766C;">{{ c.dec }}</span>
+              <span style="font-family: 'IBM Plex Mono', monospace; font-size: 8.5px; color: #9A938A;">{{ c.hex }}</span>
+            </div>
+          </sc-for>
+        </div>
+        <div style="font-size: 11.5px; line-height: 1.5; color: #5C574F; padding-top: 10px; border-top: 1px solid rgba(75,42,140,.14); text-wrap: pretty;">ASCII usa 7 bits y cubre el alfabeto inglés. La «í» de «SEQUÍA» no cabe en él: necesita Unicode, que en UTF-8 la escribe con dos bytes (C3 AD). Por eso los mensajes del prototipo se probaron también sin tildes.</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+</x-dc>
+
+<script type="text/x-dc" data-dc-script data-props="{}">
+const byte = (v) => ((v % 256) + 256) % 256;
+const bin = (v) => { const b = byte(v).toString(2).padStart(8, '0'); return b.slice(0, 4) + ' ' + b.slice(4); };
+const hex = (v) => byte(v).toString(16).toUpperCase().padStart(2, '0');
+
+const PARAMS = [
+  { n: 'Umbral mínimo de humedad', v: 40 },
+  { n: 'Umbral crítico de humedad', v: 25 },
+  { n: 'Umbral de temperatura', v: 28 },
+  { n: 'Caudal (décimas de litro/min)', v: 35 },
+  { n: 'Tipo de cultivo (hortaliza)', v: 2 },
+  { n: 'Tope de riego por turno (min)', v: 12 }
+];
+
+class Component extends DCLogic {
+  state = { hum: 38, tmp: -3 };
+
+  renderVals() {
+    const s = this.state;
+    const bh = byte(s.hum).toString(2).padStart(8, '0').split('');
+    const pesos = [128, 64, 32, 16, 8, 4, 2, 1];
+    const bitsHum = bh.map((v, i) => ({
+      v, peso: String(pesos[i]),
+      fondo: v === '1' ? 'rgba(46,134,193,.16)' : 'rgba(240,238,232,.7)',
+      borde: v === '1' ? 'rgba(46,134,193,.5)' : 'rgba(120,112,100,.18)',
+      color: v === '1' ? '#2E86C1' : '#B9B2A8',
+      pesoColor: v === '1' ? '#2E86C1' : '#B9B2A8'
+    }));
+    const activos = bh.map((v, i) => (v === '1' ? pesos[i] : 0)).filter((x) => x > 0);
+    const sumaHum = activos.length
+      ? activos.join(' + ') + ' = ' + s.hum
+      : 'todos los bits en 0 = 0';
+
+    // tres formas de escribir un número con signo en 8 bits
+    const mag = Math.abs(s.tmp);
+    const neg = s.tmp < 0;
+    const bMag = mag.toString(2).padStart(8, '0');
+    const sm = (neg ? '1' : '0') + bMag.slice(1);
+    const c1 = neg ? bMag.split('').map((b) => (b === '1' ? '0' : '1')).join('') : bMag;
+    const c2 = byte(s.tmp).toString(2).padStart(8, '0');
+    const fmt = (b) => b.slice(0, 4) + ' ' + b.slice(4);
+
+    const metodos = [
+      {
+        n: 'Signo y magnitud', sub: 'bit 7 = signo, resto = valor',
+        bin: fmt(sm), nota: neg ? 'Fácil de leer, pero el cero tiene dos formas: 0000 0000 y 1000 0000.' : 'Con números positivos las tres formas coinciden.',
+        fondo: 'rgba(240,238,232,.6)', borde: 'rgba(120,112,100,.16)', titColor: '#5C574F', binColor: '#7D766C'
+      },
+      {
+        n: 'Complemento a 1', sub: 'se invierten todos los bits',
+        bin: fmt(c1), nota: neg ? 'Sigue teniendo dos ceros y obliga a sumar el acarreo final.' : 'Con números positivos las tres formas coinciden.',
+        fondo: 'rgba(240,238,232,.6)', borde: 'rgba(120,112,100,.16)', titColor: '#5C574F', binColor: '#7D766C'
+      },
+      {
+        n: 'Complemento a 2', sub: 'invertir y sumar 1 · el que usa el prototipo',
+        bin: fmt(c2), nota: 'Un solo cero y la resta se resuelve sumando: la ALU no necesita un restador aparte.',
+        fondo: 'rgba(180,85,43,.09)', borde: 'rgba(180,85,43,.32)', titColor: '#B4552B', binColor: '#B4552B'
+      }
+    ];
+
+    const pesosC2 = neg
+      ? '−128 + ' + (byte(s.tmp) - 128) + ' = ' + s.tmp
+      : 'bit de signo en 0: el valor se lee igual que sin signo';
+    const notaC2 = 'En complemento a 2 el bit más alto pesa −128 en vez de +128. Con ' + s.tmp + ' °C: ' + pesosC2 + '. Así una noche de helada en Chincheros y un mediodía de sol se guardan en el mismo byte, y la comparación con el umbral de 28 °C sigue siendo una sola resta.';
+
+    const cal = (s.hum < 25 && s.tmp > 28);
+    const mensaje = s.hum >= 40 ? 'NO REGAR' : (cal ? 'REGAR URGENTE' : 'REGAR');
+    const ascii = mensaje.split('').map((ch) => ({
+      ch: ch === ' ' ? '␣' : ch,
+      dec: String(ch.charCodeAt(0)),
+      hex: ch.charCodeAt(0).toString(16).toUpperCase()
+    }));
+
+    return {
+      hum: s.hum, tmp: s.tmp,
+      humTxt: s.hum + ' %', tmpTxt: s.tmp + ' °C',
+      onHum: (e) => this.setState({ hum: +e.target.value }),
+      onTmp: (e) => this.setState({ tmp: +e.target.value }),
+      bitsHum, sumaHum,
+      basesHum: [
+        { n: 'DECIMAL · BASE 10', v: String(s.hum) },
+        { n: 'BINARIO · BASE 2', v: bin(s.hum) },
+        { n: 'HEXADECIMAL · BASE 16', v: hex(s.hum) + 'h' }
+      ],
+      metodos, notaC2,
+      tabla: PARAMS.map((p) => ({ n: p.n, dec: String(p.v), bin: bin(p.v), hex: hex(p.v) + 'h' })),
+      mensaje, ascii,
+      msgColor: s.hum >= 40 ? '#4E8C3A' : (cal ? '#C0392B' : '#2E86C1')
+    };
+  }
+}
+</script>
+</body>
+</html>

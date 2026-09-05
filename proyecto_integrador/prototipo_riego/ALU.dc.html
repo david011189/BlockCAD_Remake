@@ -1,0 +1,310 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; padding: 0; background: #F4F1EA; }
+  a { color: #4B2A8C; } a:hover { color: #6B45B8; }
+</style>
+</helmet>
+
+<div style="width: 1440px; height: 900px; box-sizing: border-box; padding: 26px 30px; background: radial-gradient(120% 90% at 40% 6%, #FBFAF6 0%, #EDE8DE 68%, #E3DBCD 100%); font-family: Barlow, Helvetica, sans-serif; color: #2B2A28; display: flex; flex-direction: column; gap: 16px;">
+
+  <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 30px;">
+    <div>
+      <div style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: .2em; color: #4B2A8C; margin-bottom: 6px;">SEMANA 3 · OPERACIONES ARITMÉTICAS EN COMPUTADORES</div>
+      <h1 style="margin: 0; font-size: 30px; font-weight: 600; letter-spacing: -.01em;">Lo que hace la ALU para decidir un riego</h1>
+      <p style="margin: 6px 0 0; font-size: 13.5px; line-height: 1.5; color: #5C574F; max-width: 820px; text-wrap: pretty;">Toda la decisión se reduce a una resta, un desplazamiento, una multiplicación y una compuerta AND. Aquí están hechas bit a bit, con sus préstamos y sus acarreos.</p>
+    </div>
+    <div style="display: flex; align-items: center; gap: 14px; flex: none;">
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: .1em; color: #9A938A;">HUMEDAD</span>
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 24px; font-weight: 600; color: #2E86C1;">{{ humTxt }}</span>
+      <input type="range" min="0" max="100" step="1" value="{{ hum }}" onChange="{{ onHum }}" style="width: 240px; height: 22px; cursor: pointer; accent-color: #2E86C1;">
+    </div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: minmax(0, 1fr) 500px; gap: 18px; flex: 1; min-height: 0;">
+
+    <div style="display: flex; flex-direction: column; gap: 16px; min-height: 0;">
+
+      <!-- resta con préstamo -->
+      <div style="background: rgba(255,255,255,.94); border: 1px solid rgba(75,42,140,.22); border-radius: 6px; padding: 16px 18px 18px; box-shadow: 0 10px 26px rgba(70,60,45,.1); display: flex; flex-direction: column; gap: 12px;">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px;">
+          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: .18em; color: #4B2A8C;">RESTA BINARIA CON PRÉSTAMO · DÉFICIT DE HUMEDAD</span>
+          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #5C574F;">{{ restaTxt }}</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 4px;">
+          <sc-for list="{{ filasResta }}" as="f" hint-placeholder-count="4">
+            <div style="display: grid; grid-template-columns: 118px repeat(8, minmax(0, 1fr)); gap: 5px; align-items: center;">
+              <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: .04em; color: {{ f.rotColor }}; text-align: right; padding-right: 6px;">{{ f.rotulo }}</span>
+              <sc-for list="{{ f.celdas }}" as="c" hint-placeholder-count="8">
+                <div style="text-align: center; font-family: 'IBM Plex Mono', monospace; font-size: 16px; font-weight: 600; padding: 6px 0; border-radius: 3px; background: {{ c.fondo }}; color: {{ c.color }}; border-bottom: {{ c.borde }};">{{ c.v }}</div>
+              </sc-for>
+            </div>
+          </sc-for>
+        </div>
+        <div style="font-size: 12px; line-height: 1.5; color: #5C574F; background: rgba(75,42,140,.06); border-radius: 4px; padding: 10px 12px; text-wrap: pretty;">{{ notaResta }}</div>
+      </div>
+
+      <!-- la resta hecha como suma -->
+      <div style="background: rgba(255,255,255,.94); border: 1px solid rgba(46,134,193,.28); border-radius: 6px; padding: 16px 18px 18px; box-shadow: 0 10px 26px rgba(70,60,45,.1); display: flex; flex-direction: column; gap: 12px; flex: 1; min-height: 0;">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px;">
+          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: .18em; color: #2E86C1;">LA MISMA RESTA, HECHA COMO SUMA · COMPLEMENTO A 2</span>
+          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #5C574F;">{{ sumaTxt }}</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 4px;">
+          <sc-for list="{{ filasSuma }}" as="f" hint-placeholder-count="4">
+            <div style="display: grid; grid-template-columns: 118px repeat(8, minmax(0, 1fr)); gap: 5px; align-items: center;">
+              <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: .04em; color: {{ f.rotColor }}; text-align: right; padding-right: 6px;">{{ f.rotulo }}</span>
+              <sc-for list="{{ f.celdas }}" as="c" hint-placeholder-count="8">
+                <div style="text-align: center; font-family: 'IBM Plex Mono', monospace; font-size: 16px; font-weight: 600; padding: 6px 0; border-radius: 3px; background: {{ c.fondo }}; color: {{ c.color }}; border-bottom: {{ c.borde }};">{{ c.v }}</div>
+              </sc-for>
+            </div>
+          </sc-for>
+        </div>
+        <div style="font-size: 12px; line-height: 1.5; color: #5C574F; background: rgba(46,134,193,.07); border-radius: 4px; padding: 10px 12px; text-wrap: pretty;">Por eso el controlador no lleva un circuito restador. La ALU sólo suma: para restar, invierte el segundo operando y añade 1. El acarreo de salida vale {{ acarreoFinal }}, que es lo contrario del préstamo de arriba, y es la bandera C que leen los saltos JNC y JC del programa.</div>
+      </div>
+
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 16px; min-height: 0;">
+
+      <!-- sumador completo -->
+      <div style="background: rgba(255,255,255,.94); border: 1px solid rgba(75,42,140,.22); border-radius: 6px; padding: 15px 17px 16px; box-shadow: 0 10px 26px rgba(70,60,45,.1); display: flex; flex-direction: column; gap: 11px;">
+        <div style="display: flex; justify-content: space-between; align-items: baseline;">
+          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: .18em; color: #4B2A8C;">SUMADOR COMPLETO</span>
+          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; color: #9A938A;">columna {{ bitTxt }}</span>
+        </div>
+        <p style="margin: 0; font-size: 11.5px; line-height: 1.45; color: #5C574F; text-wrap: pretty;">Cada columna de la suma es un sumador completo: recibe dos bits y el acarreo anterior, y devuelve la suma y el acarreo siguiente. Ocho en cadena forman el sumador de 8 bits.</p>
+        <div style="display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px;">
+          <sc-for list="{{ selBits }}" as="s" hint-placeholder-count="8">
+            <button onClick="{{ s.elegir }}" style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; padding: 6px 0; border-radius: 3px; cursor: pointer; border: 1px solid {{ s.borde }}; background: {{ s.fondo }}; color: {{ s.color }};">{{ s.n }}</button>
+          </sc-for>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; padding-top: 3px;">
+          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: .08em; color: #9A938A; text-align: center;">A</span>
+          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: .08em; color: #9A938A; text-align: center;">B</span>
+          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: .08em; color: #9A938A; text-align: center;">C ent.</span>
+          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: .08em; color: #4B2A8C; text-align: center;">S</span>
+          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: .08em; color: #4B2A8C; text-align: center;">C sal.</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 2px;">
+          <sc-for list="{{ verdad }}" as="v" hint-placeholder-count="8">
+            <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; padding: 5px 0; border-radius: 3px; background: {{ v.fondo }};">
+              <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; text-align: center; color: {{ v.color }};">{{ v.a }}</span>
+              <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; text-align: center; color: {{ v.color }};">{{ v.b }}</span>
+              <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; text-align: center; color: {{ v.color }};">{{ v.ci }}</span>
+              <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; text-align: center; color: {{ v.sColor }};">{{ v.s }}</span>
+              <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; text-align: center; color: {{ v.sColor }};">{{ v.co }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <!-- desbordamiento -->
+      <div style="background: rgba(255,255,255,.94); border: 1px solid rgba(192,57,43,.28); border-radius: 6px; padding: 15px 17px 16px; box-shadow: 0 10px 26px rgba(70,60,45,.1); display: flex; flex-direction: column; gap: 10px;">
+        <div style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: .18em; color: #C0392B;">PRECISIÓN Y DESBORDAMIENTO</div>
+        <div style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #2B2A28;">{{ multTxt }}</div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+          <div style="padding: 9px 11px; border-radius: 4px; background: rgba(78,140,58,.09); border: 1px solid rgba(78,140,58,.28);">
+            <div style="font-family: 'IBM Plex Mono', monospace; font-size: 8.5px; letter-spacing: .08em; color: #4E8C3A;">EN 16 BITS · CORRECTO</div>
+            <div style="font-family: 'IBM Plex Mono', monospace; font-size: 17px; font-weight: 600; color: #4E8C3A; margin-top: 3px;">{{ litros16 }}</div>
+          </div>
+          <div style="padding: 9px 11px; border-radius: 4px; background: {{ malFondo }}; border: 1px solid {{ malBorde }};">
+            <div style="font-family: 'IBM Plex Mono', monospace; font-size: 8.5px; letter-spacing: .08em; color: {{ malColor }};">SI SE TRUNCA A 8 BITS</div>
+            <div style="font-family: 'IBM Plex Mono', monospace; font-size: 17px; font-weight: 600; color: {{ malColor }}; margin-top: 3px;">{{ litros8 }}</div>
+          </div>
+        </div>
+        <div style="font-size: 11.5px; line-height: 1.5; color: #5C574F; text-wrap: pretty;">{{ notaDesborde }}</div>
+      </div>
+
+      <!-- compuerta AND de la alerta -->
+      <div style="background: rgba(20,26,24,.96); border: 1px solid rgba(127,196,232,.45); border-radius: 6px; padding: 15px 16px 16px; box-shadow: 0 14px 30px rgba(30,40,35,.2); font-family: 'IBM Plex Mono', monospace; color: #E8EDE6; flex: 1; min-height: 0;">
+        <div style="font-size: 9px; letter-spacing: .18em; color: #7FC4E8; margin-bottom: 10px;">F07 · OPERACIÓN LÓGICA DE LA ALERTA DE SEQUÍA</div>
+        <div style="font-size: 11px; color: #9AA69C; margin-bottom: 9px; font-family: Barlow, sans-serif;">A = humedad &lt; 25 %　·　B = temperatura &gt; 28 °C　·　alerta = A AND B</div>
+        <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px 6px;">
+          <span style="font-size: 9px; letter-spacing: .08em; color: #6E7A70; text-align: center;">A</span>
+          <span style="font-size: 9px; letter-spacing: .08em; color: #6E7A70; text-align: center;">B</span>
+          <span style="font-size: 9px; letter-spacing: .08em; color: #7FC4E8; text-align: center;">A AND B</span>
+          <span style="font-size: 9px; letter-spacing: .08em; color: #6E7A70;">respuesta</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 3px; margin-top: 5px;">
+          <sc-for list="{{ andTabla }}" as="r" hint-placeholder-count="4">
+            <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; border-radius: 3px; background: {{ r.fondo }};">
+              <span style="font-size: 13px; text-align: center; padding: 6px 0; color: {{ r.color }};">{{ r.a }}</span>
+              <span style="font-size: 13px; text-align: center; padding: 6px 0; color: {{ r.color }};">{{ r.b }}</span>
+              <span style="font-size: 13px; font-weight: 600; text-align: center; padding: 6px 0; color: {{ r.outColor }};">{{ r.o }}</span>
+              <span style="font-size: 10.5px; padding: 6px 0 6px 4px; color: {{ r.color }}; font-family: Barlow, sans-serif;">{{ r.txt }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+</x-dc>
+
+<script type="text/x-dc" data-dc-script data-props="{}">
+const UMIN = 40, CAUD = 35, TOPE = 12, UCRI = 25, UTMP = 28;
+const byte = (v) => ((v % 256) + 256) % 256;
+const bits8 = (v) => byte(v).toString(2).padStart(8, '0').split('').map(Number);
+
+// Resta binaria dígito a dígito, guardando el préstamo que entra en cada columna.
+function restar(a, b) {
+  const A = bits8(a), B = bits8(b), R = [], Pent = [];
+  let p = 0;
+  for (let i = 7; i >= 0; i--) {
+    Pent[i] = p;
+    let d = A[i] - B[i] - p;
+    if (d < 0) { d += 2; p = 1; } else { p = 0; }
+    R[i] = d;
+  }
+  return { A, B, R, Pent, prestamoFinal: p };
+}
+
+// Suma binaria dígito a dígito, guardando el acarreo que entra en cada columna.
+function sumar(a, b) {
+  const A = bits8(a), B = bits8(b), S = [], Cent = [];
+  let c = 0;
+  for (let i = 7; i >= 0; i--) {
+    Cent[i] = c;
+    const t = A[i] + B[i] + c;
+    S[i] = t & 1; c = t >> 1;
+  }
+  return { A, B, S, Cent, acarreoFinal: c };
+}
+
+const celda = (v, tipo, activo) => {
+  const uno = v === 1 || v === '1';
+  const paleta = {
+    dato: { on: 'rgba(75,42,140,.14)', off: 'rgba(240,238,232,.55)', c1: '#4B2A8C', c0: '#B9B2A8' },
+    acarreo: { on: 'rgba(180,85,43,.16)', off: 'transparent', c1: '#B4552B', c0: '#CFC8BE' },
+    resultado: { on: 'rgba(46,134,193,.16)', off: 'rgba(240,238,232,.55)', c1: '#2E86C1', c0: '#B9B2A8' }
+  }[tipo];
+  return {
+    v: String(v),
+    fondo: uno ? paleta.on : paleta.off,
+    color: uno ? paleta.c1 : paleta.c0,
+    borde: activo ? '2px solid #C9A24A' : '2px solid transparent'
+  };
+};
+
+class Component extends DCLogic {
+  state = { hum: 38, bit: 6 };
+
+  renderVals() {
+    const s = this.state, h = s.hum, bi = s.bit;   // bit 7 = más significativo
+    const idx = 7 - bi;                             // índice en el array, 0 = más significativo
+
+    const r = restar(UMIN, h);
+    const compl = byte(-h);
+    const su = sumar(UMIN, compl);
+
+    const deficit = UMIN - h;
+    const regando = h < UMIN;
+    const minSinTope = 4 + (Math.max(0, deficit) >> 1);
+    const minutos = regando ? Math.min(TOPE, minSinTope) : 0;
+    const producto = minutos * CAUD;
+
+    const fila = (rotulo, arr, tipo, rotColor, marcar) => ({
+      rotulo, rotColor,
+      celdas: arr.map((v, i) => celda(v, tipo, marcar && i === idx))
+    });
+
+    const filasResta = [
+      fila('préstamo', r.Pent, 'acarreo', '#B4552B', true),
+      fila('40 (umbral)', r.A, 'dato', '#5C574F', true),
+      fila('− ' + h + ' (humedad)', r.B, 'dato', '#5C574F', true),
+      fila('= déficit', r.R, 'resultado', '#2E86C1', true)
+    ];
+    const filasSuma = [
+      fila('acarreo', su.Cent, 'acarreo', '#B4552B', true),
+      fila('40 (umbral)', su.A, 'dato', '#5C574F', true),
+      fila('+ C2 de ' + h, su.B, 'dato', '#5C574F', true),
+      fila('= déficit', su.S, 'resultado', '#2E86C1', true)
+    ];
+
+    const notaResta = regando
+      ? 'El préstamo final vale 0: la humedad es menor que el umbral, el déficit de ' + deficit + ' % es válido y el programa sigue calculando el riego. Después llega el desplazamiento a la derecha, que divide entre 2 sin necesidad de un divisor: ' + deficit + ' >> 1 = ' + (deficit >> 1) + '.'
+      : 'El préstamo final vale 1: la resta se desbordó porque la humedad (' + h + ' %) supera el umbral de 40 %. Esa bandera es justo la que lee la instrucción JNC para saltar a «NO REGAR» sin calcular nada más.';
+
+    const verdad = [];
+    const A = su.A[idx], B = su.B[idx], Ci = su.Cent[idx];
+    for (let k = 0; k < 8; k++) {
+      const a = (k >> 2) & 1, b = (k >> 1) & 1, ci = k & 1;
+      const t = a + b + ci;
+      const activa = a === A && b === B && ci === Ci;
+      verdad.push({
+        a: String(a), b: String(b), ci: String(ci), s: String(t & 1), co: String(t >> 1),
+        fondo: activa ? 'rgba(201,162,74,.24)' : 'transparent',
+        color: activa ? '#2B2A28' : '#9A938A',
+        sColor: activa ? '#4B2A8C' : '#B9B2A8'
+      });
+    }
+
+    const selBits = [7, 6, 5, 4, 3, 2, 1, 0].map((n) => ({
+      n: String(n),
+      elegir: () => this.setState({ bit: n }),
+      fondo: n === bi ? '#4B2A8C' : 'rgba(255,255,255,.9)',
+      color: n === bi ? '#FFFFFF' : '#4B2A8C',
+      borde: n === bi ? '#4B2A8C' : 'rgba(75,42,140,.28)'
+    }));
+
+    const desborda = producto > 255;
+    const truncado = byte(producto);
+    const notaDesborde = !regando
+      ? 'Sin riego no hay multiplicación: el producto vale 0 y cabe de sobra en un byte.'
+      : (desborda
+        ? 'El producto ' + producto + ' no cabe en 8 bits, que sólo llegan a 255. Si el resultado se guardara en un registro de un byte, la familia leería ' + Math.floor(truncado / 10) + ' litros en vez de ' + Math.floor(producto / 10) + '. Es el mismo tipo de error que destruyó el cohete Ariane 5 en 1996, y por eso el acumulador de litros del prototipo usa dos registros de 8 bits.'
+        : 'El producto ' + producto + ' todavía cabe en 8 bits. Sube la humedad para acercarte al tope de 12 minutos y verás el momento en que deja de caber.');
+
+    const bandA = h < UCRI ? 1 : 0;
+    const RESP = [
+      { a: 0, b: 0, txt: 'panel normal, sin alerta' },
+      { a: 0, b: 1, txt: 'riego con aviso de calor' },
+      { a: 1, b: 0, txt: 'riego prolongado, sin alerta' },
+      { a: 1, b: 1, txt: 'ALERTA DE SEQUÍA · interrupción' }
+    ];
+    const andTabla = RESP.map((x) => {
+      const o = x.a && x.b ? 1 : 0;
+      const activa = x.a === bandA;
+      return {
+        a: String(x.a), b: String(x.b), o: String(o), txt: x.txt,
+        fondo: activa ? (o ? 'rgba(192,57,43,.25)' : 'rgba(127,196,232,.12)') : 'transparent',
+        color: activa ? '#E8EDE6' : '#6E7A70',
+        outColor: o ? '#E8A79C' : (activa ? '#7FC4E8' : '#6E7A70')
+      };
+    });
+
+    return {
+      hum: h, humTxt: h + ' %',
+      onHum: (e) => this.setState({ hum: +e.target.value }),
+      restaTxt: '40 − ' + h + ' = ' + deficit,
+      sumaTxt: '40 + ' + compl + ' (mod 256) = ' + byte(UMIN + compl),
+      filasResta, filasSuma,
+      notaResta,
+      acarreoFinal: String(su.acarreoFinal),
+      bitTxt: String(bi), selBits, verdad,
+      multTxt: minutos + ' min × ' + CAUD + ' décimas = ' + producto,
+      litros16: Math.floor(producto / 10) + ' L',
+      litros8: Math.floor(truncado / 10) + ' L',
+      malFondo: desborda ? 'rgba(192,57,43,.1)' : 'rgba(240,238,232,.6)',
+      malBorde: desborda ? 'rgba(192,57,43,.3)' : 'rgba(120,112,100,.18)',
+      malColor: desborda ? '#C0392B' : '#9A938A',
+      notaDesborde,
+      andTabla
+    };
+  }
+}
+</script>
+</body>
+</html>

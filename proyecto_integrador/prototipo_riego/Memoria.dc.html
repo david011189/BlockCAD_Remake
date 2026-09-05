@@ -1,0 +1,222 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; padding: 0; background: #F4F1EA; }
+  a { color: #4B2A8C; } a:hover { color: #6B45B8; }
+</style>
+</helmet>
+
+<div style="width: 1440px; height: 900px; box-sizing: border-box; padding: 26px 30px; background: radial-gradient(120% 90% at 40% 6%, #FBFAF6 0%, #EDE8DE 68%, #E3DBCD 100%); font-family: Barlow, Helvetica, sans-serif; color: #2B2A28; display: flex; flex-direction: column; gap: 15px;">
+
+  <div>
+    <div style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: .2em; color: #4B2A8C; margin-bottom: 6px;">SEMANA 4 · JERARQUÍA DE MEMORIAS Y SISTEMAS DE ENTRADA / SALIDA</div>
+    <h1 style="margin: 0; font-size: 30px; font-weight: 600; letter-spacing: -.01em;">Dónde vive cada dato del sistema de riego</h1>
+    <p style="margin: 6px 0 0; font-size: 13.5px; line-height: 1.5; color: #5C574F; max-width: 900px; text-wrap: pretty;">Un umbral que se consulta en cada decisión y un historial que se lee una vez por semana no pueden guardarse en el mismo sitio. La jerarquía de memorias reparte los datos según cuánto se usan, y la forma de hablar con los sensores decide cuánto tiempo pierde la CPU esperando.</p>
+  </div>
+
+  <!-- jerarquía -->
+  <div style="background: rgba(255,255,255,.94); border: 1px solid rgba(75,42,140,.22); border-radius: 6px; padding: 16px 18px 18px; box-shadow: 0 10px 26px rgba(70,60,45,.1); display: flex; flex-direction: column; gap: 10px;">
+    <div style="display: flex; justify-content: space-between; align-items: baseline;">
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: .18em; color: #4B2A8C;">JERARQUÍA DE MEMORIAS DEL CONTROLADOR</span>
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; color: #9A938A;">arriba: más rápido y más caro por bit · abajo: más capacidad</span>
+    </div>
+    <div style="display: grid; grid-template-columns: 152px 96px 74px 78px minmax(0, 1fr); gap: 5px 12px; font-family: 'IBM Plex Mono', monospace; font-size: 8.5px; letter-spacing: .1em; color: #9A938A; padding-bottom: 2px;">
+      <span>nivel</span><span>capacidad</span><span>acceso</span><span>volatilidad</span><span>qué guarda del sistema de riego</span>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 4px;">
+      <sc-for list="{{ niveles }}" as="n" hint-placeholder-count="5">
+        <div style="display: grid; grid-template-columns: 152px 96px 74px 78px minmax(0, 1fr); gap: 12px; align-items: center; padding: 9px 10px; border-radius: 4px; background: {{ n.fondo }}; border-left: 3px solid {{ n.acento }};">
+          <span style="font-size: 12.5px; font-weight: 600; color: {{ n.acento }};">{{ n.nombre }}</span>
+          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; color: #2B2A28;">{{ n.cap }}</span>
+          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; color: #2B2A28;">{{ n.acceso }}</span>
+          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: {{ n.volColor }};">{{ n.vol }}</span>
+          <span style="font-size: 12px; line-height: 1.4; color: #5C574F; text-wrap: pretty;">{{ n.guarda }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: 520px minmax(0, 1fr); gap: 18px; flex: 1; min-height: 0;">
+
+    <!-- memoria semiconductora y localidad -->
+    <div style="display: flex; flex-direction: column; gap: 15px; min-height: 0;">
+      <div style="background: rgba(255,255,255,.94); border: 1px solid rgba(75,42,140,.22); border-radius: 6px; padding: 15px 17px 16px; box-shadow: 0 10px 26px rgba(70,60,45,.1); display: flex; flex-direction: column; gap: 9px;">
+        <div style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: .18em; color: #4B2A8C;">MEMORIA SEMICONDUCTORA · QUÉ TIPO Y POR QUÉ</div>
+        <sc-for list="{{ tipos }}" as="t" hint-placeholder-count="4">
+          <div style="display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; align-items: baseline; padding: 8px 0; border-top: 1px solid rgba(75,42,140,.1);">
+            <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; color: {{ t.color }};">{{ t.n }}</span>
+            <span style="font-size: 11.5px; line-height: 1.45; color: #5C574F; text-wrap: pretty;">{{ t.txt }}</span>
+          </div>
+        </sc-for>
+      </div>
+
+      <div style="background: rgba(255,255,255,.94); border: 1px solid rgba(75,42,140,.22); border-radius: 6px; padding: 15px 17px 16px; box-shadow: 0 10px 26px rgba(70,60,45,.1); display: flex; flex-direction: column; gap: 9px; flex: 1; min-height: 0;">
+        <div style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: .18em; color: #4B2A8C;">PRINCIPIO DE LOCALIDAD EN ESTE PROTOTIPO</div>
+        <div style="display: flex; flex-direction: column; gap: 9px;">
+          <div style="padding: 10px 12px; border-radius: 4px; background: rgba(46,134,193,.08); border: 1px solid rgba(46,134,193,.24);">
+            <div style="font-size: 12.5px; font-weight: 600; color: #2E86C1; margin-bottom: 3px;">Localidad temporal</div>
+            <div style="font-size: 11.5px; line-height: 1.45; color: #5C574F; text-wrap: pretty;">Los tres umbrales (40 %, 25 % y 28 °C) se leen en cada decisión de riego, varias veces al día. Al quedarse en la caché, la CPU deja de ir a buscarlos a la memoria principal en cada ciclo.</div>
+          </div>
+          <div style="padding: 10px 12px; border-radius: 4px; background: rgba(107,69,184,.08); border: 1px solid rgba(107,69,184,.24);">
+            <div style="font-size: 12.5px; font-weight: 600; color: #6B45B8; margin-bottom: 3px;">Localidad espacial</div>
+            <div style="font-size: 11.5px; line-height: 1.45; color: #5C574F; text-wrap: pretty;">Los siete registros del historial semanal están en direcciones contiguas. Al calcular el ahorro se recorren todos seguidos, así que traerlos en un bloque cuesta casi lo mismo que traer uno solo.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- E/S: sondeo contra interrupciones -->
+    <div style="background: rgba(20,26,24,.96); border: 1px solid rgba(127,196,232,.45); border-radius: 6px; padding: 16px 18px 18px; box-shadow: 0 14px 30px rgba(30,40,35,.2); color: #E8EDE6; display: flex; flex-direction: column; gap: 13px; min-height: 0;">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px;">
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: .18em; color: #7FC4E8;">ENTRADA/SALIDA · SONDEO CONTRA INTERRUPCIONES</span>
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; color: #6E7A70;">{{ totalTxt }}</span>
+      </div>
+      <p style="margin: 0; font-size: 12px; line-height: 1.5; color: #9AA69C; font-family: Barlow, sans-serif; text-wrap: pretty;">El sensor de humedad tarda en convertir su lectura. Lo que hace la CPU durante esa espera cambia por completo el aprovechamiento del procesador.</p>
+
+      <div style="display: flex; align-items: center; gap: 14px;">
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #9AA69C; white-space: nowrap;">espera del sensor</span>
+        <input type="range" min="10" max="150" step="5" value="{{ espera }}" onChange="{{ onEspera }}" style="flex: 1; height: 22px; cursor: pointer; accent-color: #7FC4E8;">
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 15px; font-weight: 600; color: #7FC4E8; min-width: 78px; text-align: right;">{{ esperaTxt }}</span>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 14px;">
+        <sc-for list="{{ modos }}" as="m" hint-placeholder-count="2">
+          <div style="display: flex; flex-direction: column; gap: 7px;">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px;">
+              <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; font-weight: 600; color: {{ m.color }};">{{ m.n }}</span>
+              <span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600; color: {{ m.color }};">{{ m.pct }}</span>
+            </div>
+            <div style="display: flex; height: 26px; border-radius: 4px; overflow: hidden; background: rgba(255,255,255,.06);">
+              <sc-for list="{{ m.tramos }}" as="s" hint-placeholder-count="3">
+                <div style="width: {{ s.w }}; background: {{ s.color }};"></div>
+              </sc-for>
+            </div>
+            <span style="font-size: 11.5px; line-height: 1.45; color: #9AA69C; font-family: Barlow, sans-serif; text-wrap: pretty;">{{ m.nota }}</span>
+          </div>
+        </sc-for>
+      </div>
+
+      <div style="display: flex; gap: 16px; padding-top: 11px; border-top: 1px solid rgba(255,255,255,.1); flex-wrap: wrap;">
+        <sc-for list="{{ leyenda }}" as="l" hint-placeholder-count="3">
+          <div style="display: flex; align-items: center; gap: 6px;">
+            <span style="width: 11px; height: 11px; border-radius: 2px; background: {{ l.color }}; flex: none;"></span>
+            <span style="font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; color: #9AA69C;">{{ l.n }}</span>
+          </div>
+        </sc-for>
+      </div>
+
+      <div style="font-size: 11.5px; line-height: 1.5; color: #C8D0C6; background: rgba(192,57,43,.14); border: 1px solid rgba(192,57,43,.3); border-radius: 4px; padding: 10px 12px; font-family: Barlow, sans-serif; text-wrap: pretty;">La alerta de sequía usa el segundo camino. No se consulta en un bucle: el comparador levanta la línea INT, la unidad de control termina la instrucción en curso, guarda el acumulador y el contador de programa, y salta al vector de interrupción en 40h. Por eso la alerta tiene prioridad sobre el panel, tal como pide la F07.</div>
+    </div>
+
+  </div>
+</div>
+</x-dc>
+
+<script type="text/x-dc" data-dc-script data-props="{}">
+const NIVELES = [
+  {
+    nombre: 'Registros', cap: '6 bytes', acceso: '< 1 ns', vol: 'volátil',
+    acento: '#4B2A8C', fondo: 'rgba(75,42,140,.10)',
+    guarda: 'PC, IR, MAR, MBR, ACC y las banderas Z N C. Dentro de la propia CPU: es donde vive el dato mientras se opera con él.'
+  },
+  {
+    nombre: 'Caché', cap: '256 bytes', acceso: '≈ 2 ns', vol: 'volátil',
+    acento: '#2E86C1', fondo: 'rgba(46,134,193,.09)',
+    guarda: 'Copia de los tres umbrales y del caudal, que se leen en cada decisión. Es memoria SRAM: rápida, pequeña y cara por bit.'
+  },
+  {
+    nombre: 'Memoria principal', cap: '2 KB', acceso: '≈ 50 ns', vol: 'volátil',
+    acento: '#6B45B8', fondo: 'rgba(107,69,184,.09)',
+    guarda: 'Las lecturas del turno, el déficit, los minutos y los litros (00h–08h), más el programa en ROM (20h–46h). Se pierde al cortarse la luz.'
+  },
+  {
+    nombre: 'Almacenamiento', cap: '4 MB', acceso: '≈ 50 µs', vol: 'no volátil',
+    acento: '#4E8C3A', fondo: 'rgba(78,140,58,.09)',
+    guarda: 'Memoria Flash: los parámetros configurables (F05) y el historial semanal de riegos (F06). Sobreviven a los cortes de energía, que en Chincheros son frecuentes.'
+  },
+  {
+    nombre: 'Respaldo externo', cap: 'sin límite práctico', acceso: 'minutos', vol: 'no volátil',
+    acento: '#B4552B', fondo: 'rgba(180,85,43,.09)',
+    guarda: 'Copia del historial que se envía a la junta de usuarios cuando hay señal. Lentísimo y baratísimo por bit: sólo sirve para archivar.'
+  }
+];
+
+const TIPOS = [
+  { n: 'SRAM', color: '#2E86C1', txt: 'Guarda cada bit en biestables y no necesita refresco. Es la más rápida de las dos memorias de lectura y escritura, pero también la menos densa: por eso sólo se usa para la caché de umbrales.' },
+  { n: 'DRAM', color: '#6B45B8', txt: 'Guarda cada bit en un condensador que hay que refrescar constantemente. Más densa y más barata por bit: es la memoria principal donde caben las lecturas y los resultados del turno.' },
+  { n: 'ROM', color: '#4B2A8C', txt: 'Se graba una sola vez y no se puede modificar. Contiene el programa de riego, que debe estar disponible en cuanto se enciende el equipo y no debe poder alterarse por error.' },
+  { n: 'Flash', color: '#4E8C3A', txt: 'Es una EEPROM que se borra y escribe por bloques. Ahí van los parámetros que la familia puede cambiar y el historial que se acumula durante la semana.' }
+];
+
+class Component extends DCLogic {
+  state = { espera: 60 };
+
+  renderVals() {
+    const espera = this.state.espera;
+    const calculo = 14;   // las instrucciones del programa de riego
+    const isr = 7;        // las instrucciones de la rutina de servicio
+    const total = espera + calculo;
+
+    const pct = (x) => (x / total * 100).toFixed(1) + '%';
+    const AZUL = '#2E86C1', GRIS = 'rgba(255,255,255,.14)', VERDE = '#4E8C3A', ROJO = '#C0392B';
+
+    const utilSondeo = calculo;
+    const utilInt = calculo + Math.max(0, espera - isr);
+
+    const modos = [
+      {
+        n: 'E/S PROGRAMADA · SONDEO',
+        color: '#E8A79C',
+        pct: Math.round(utilSondeo / total * 100) + ' % de CPU aprovechada',
+        tramos: [
+          { w: pct(espera), color: GRIS },
+          { w: pct(calculo), color: AZUL }
+        ],
+        nota: 'La CPU pregunta una y otra vez si la lectura está lista. Durante ' + espera + ' ciclos ejecuta instrucciones que no producen nada: es el bucle de sondeo.'
+      },
+      {
+        n: 'E/S POR INTERRUPCIONES',
+        color: '#8FD48A',
+        pct: Math.round(utilInt / total * 100) + ' % de CPU aprovechada',
+        tramos: [
+          { w: pct(Math.max(0, espera - isr)), color: VERDE },
+          { w: pct(isr), color: ROJO },
+          { w: pct(calculo), color: AZUL }
+        ],
+        nota: 'El sensor avisa cuando termina. Mientras tanto la CPU calcula el ahorro semanal del historial, y sólo gasta ' + isr + ' ciclos en atender la interrupción y volver donde estaba.'
+      }
+    ];
+
+    return {
+      niveles: NIVELES.map((n) => ({
+        nombre: n.nombre, cap: n.cap, acceso: n.acceso, vol: n.vol, guarda: n.guarda,
+        acento: n.acento, fondo: n.fondo,
+        volColor: n.vol === 'volátil' ? '#B4552B' : '#4E8C3A'
+      })),
+      tipos: TIPOS,
+      espera, esperaTxt: espera + ' ciclos',
+      onEspera: (e) => this.setState({ espera: +e.target.value }),
+      totalTxt: total + ' ciclos observados',
+      modos,
+      leyenda: [
+        { n: 'trabajo útil del programa', color: AZUL },
+        { n: 'otra tarea mientras espera', color: VERDE },
+        { n: 'atención de la interrupción', color: ROJO },
+        { n: 'ciclos perdidos sondeando', color: 'rgba(255,255,255,.22)' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
